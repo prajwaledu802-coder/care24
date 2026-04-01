@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Care24 – Intelligent Elderly Nursing & Healthcare Assistance</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1a6b5a;
+  --primary-light: #2d9579;
+  --primary-pale: #e8f5f0;
+  --accent: #f5a623;
+  --accent-warm: #e8895a;
+  --danger: #e53e3e;
+  --success: #38a169;
+  --dark: #0d1f1a;
+  --dark2: #1a2e28;
+  --mid: #4a6b62;
+  --light: #f0f7f4;
+  --lighter: #fafcfb;
+  --white: #ffffff;
+  --text: #1a2e28;
+  --text2: #4a6b62;
+  --text3: #8aada6;
+  --border: rgba(26,107,90,0.12);
+  --radius: 16px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 24px rgba(26,107,90,0.08);
+  --shadow-lg: 0 12px 48px rgba(26,107,90,0.15);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  --primary: #2d9579;
+  --primary-light: #3db88f;
+  --primary-pale: #0d2420;
+  --accent: #f5a623;
+  --dark: #f0f7f4;
+  --dark2: #e8f5f0;
+  --mid: #8aada6;
+  --light: #0d1f1a;
+  --lighter: #111f1c;
+  --white: #162822;
+  --text: #e8f5f0;
+  --text2: #8aada6;
+  --text3: #4a6b62;
+  --border: rgba(45,149,121,0.15);
+  --shadow: 0 4px 24px rgba(0,0,0,0.3);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.4);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;transition:color 0.2s,background-color 0.2s,border-color 0.2s}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--lighter);color:var(--text);overflow-x:hidden;font-size:16px;line-height:1.6}
+
+/* UTILS */
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:50px;font-family:var(--font-body);font-size:15px;font-weight:500;cursor:pointer;border:none;transition:all 0.3s ease;text-decoration:none}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,107,90,0.3)}
+.btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.btn-accent{background:var(--accent);color:#1a1a1a}
+.btn-accent:hover{background:#e89b1a;transform:translateY(-2px)}
+.btn-sm{padding:8px 20px;font-size:13px}
+.btn-danger{background:var(--danger);color:#fff}
+.card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);padding:24px}
+.badge{display:inline-block;padding:4px 12px;border-radius:50px;font-size:12px;font-weight:500}
+.badge-green{background:#e8f5f0;color:var(--primary)}
+.badge-amber{background:#fff8e6;color:#b57d0a}
+.badge-red{background:#fff0f0;color:var(--danger)}
+.badge-blue{background:#e6f0ff;color:#1a5bb5}
+.tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;background:var(--primary-pale);color:var(--primary);margin:2px}
+.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--primary-pale);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;color:var(--primary);flex-shrink:0}
+.section-label{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--primary);margin-bottom:12px}
+.section-title{font-family:var(--font-display);font-size:clamp(28px,4vw,48px);font-weight:400;line-height:1.2;color:var(--text);margin-bottom:16px}
+.section-sub{font-size:17px;color:var(--text2);max-width:560px;line-height:1.7}
+.stars{color:var(--accent);font-size:14px}
+.flex{display:flex;align-items:center}
+.flex-col{display:flex;flex-direction:column}
+.gap-sm{gap:8px}
+.gap{gap:16px}
+.gap-lg{gap:24px}
+
+/* ========== LOADING SCREEN ========== */
+#loading-screen{position:fixed;inset:0;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.5s}
+.loading-logo{font-family:var(--font-display);font-size:56px;color:#fff;position:relative}
+.loading-logo span{color:var(--accent)}
+.heartbeat{width:60px;height:60px;margin:24px auto;position:relative}
+.heartbeat svg{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:0.8}}
+.loading-bar{width:200px;height:3px;background:rgba(255,255,255,0.1);border-radius:50px;margin-top:24px;overflow:hidden}
+.loading-bar-fill{height:100%;background:var(--accent);border-radius:50px;animation:loadfill 2s ease forwards}
+@keyframes loadfill{from{width:0}to{width:100%}}
+
+/* ========== LOGO SPLASH ========== */
+#logo-splash{position:fixed;inset:0;background:var(--dark);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9998}
+.splash-logo{font-family:var(--font-display);font-size:72px;color:#fff;text-align:center;animation:splashIn 0.6s ease forwards}
+.splash-logo span{color:var(--accent)}
+.splash-heart{font-size:48px;animation:heartPulse 0.6s ease-in-out infinite;display:block;text-align:center;margin:16px 0}
+@keyframes splashIn{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+@keyframes heartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.splash-glow{position:absolute;width:300px;height:300px;background:radial-gradient(circle,rgba(45,149,121,0.3) 0%,transparent 70%);border-radius:50%;animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{transform:scale(1);opacity:0.6}50%{transform:scale(1.2);opacity:1}}
+
+/* ========== NAV ========== */
+#main-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(250,252,251,0.85);border-bottom:1px solid var(--border);transition:all 0.3s}
+[data-theme="dark"] #main-nav{background:rgba(13,31,26,0.85)}
+.nav-logo{font-family:var(--font-display);font-size:28px;font-weight:600;color:var(--primary);cursor:pointer}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:15px;font-weight:400;transition:color 0.2s}
+.nav-links a:hover{color:var(--primary)}
+.nav-actions{display:flex;gap:12px;align-items:center}
+#dark-toggle{background:none;border:1px solid var(--border);border-radius:50px;padding:8px 14px;cursor:pointer;font-size:18px;color:var(--text2);transition:all 0.2s}
+#dark-toggle:hover{background:var(--primary-pale);color:var(--primary)}
+
+/* ========== HERO ========== */
+#hero{min-height:100vh;display:flex;align-items:center;padding:120px 32px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--lighter) 0%,var(--primary-pale) 50%,var(--lighter) 100%);z-index:-2}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(60px);z-index:-1;opacity:0.4}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,var(--primary) 0%,transparent 70%);top:-200px;right:-100px}
+.orb2{width:400px;height:400px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);bottom:-100px;left:-100px}
+.hero-content{max-width:640px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:50px;background:var(--primary-pale);border:1px solid var(--border);font-size:13px;font-weight:500;color:var(--primary);margin-bottom:24px}
+.hero-eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--primary);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-title{font-family:var(--font-display);font-size:clamp(40px,5vw,68px);font-weight:400;line-height:1.1;color:var(--text);margin-bottom:20px}
+.hero-title em{color:var(--primary);font-style:italic}
+.hero-sub{font-size:18px;color:var(--text2);margin-bottom:40px;line-height:1.7;max-width:520px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap}
+.hero-stat{text-align:left}
+.hero-stat-num{font-family:var(--font-display);font-size:32px;font-weight:400;color:var(--primary)}
+.hero-stat-label{font-size:13px;color:var(--text3)}
+.hero-visual{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:420px}
+@media(max-width:900px){.hero-visual{display:none}}
+
+/* Floating cards */
+.float-card{position:absolute;background:var(--white);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-lg);padding:16px 20px;font-size:14px}
+.float-card.fc1{top:15%;right:5%;animation:float1 4s ease-in-out infinite}
+.float-card.fc2{top:45%;right:2%;animation:float2 5s ease-in-out infinite}
+.float-card.fc3{bottom:20%;right:8%;animation:float1 3.5s ease-in-out infinite reverse}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+
+/* ========== SECTIONS ========== */
+.section{padding:96px 32px}
+.section-centered{text-align:center}
+.section-centered .section-sub{margin:0 auto}
+.container{max-width:1100px;margin:0 auto}
+
+/* PROBLEM SECTION */
+#problem{background:var(--dark2)!important;color:#fff;padding:96px 32px}
+[data-theme="dark"] #problem{background:#0a1a16!important}
+#problem .section-label{color:var(--accent)}
+#problem .section-title{color:#fff}
+#problem .section-sub{color:rgba(255,255,255,0.65)}
+.problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:48px}
+.problem-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius);padding:28px;transition:all 0.3s}
+.problem-card:hover{background:rgba(255,255,255,0.07);transform:translateY(-4px)}
+.problem-icon{font-size:36px;margin-bottom:16px}
+.problem-card h3{font-family:var(--font-display);font-size:22px;color:#fff;margin-bottom:10px;font-weight:400}
+.problem-card p{color:rgba(255,255,255,0.6);font-size:15px;line-height:1.6}
+.problem-story{display:flex;align-items:center;gap:48px;margin-bottom:64px;flex-wrap:wrap}
+.story-text{flex:1;min-width:280px}
+.story-text blockquote{font-family:var(--font-display);font-size:26px;font-style:italic;color:rgba(255,255,255,0.85);line-height:1.5;margin:0;padding-left:24px;border-left:3px solid var(--accent)}
+.story-visual{flex:1;min-width:280px;background:rgba(255,255,255,0.04);border-radius:var(--radius);padding:24px;border:1px solid rgba(255,255,255,0.08)}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;margin-top:48px;position:relative}
+.step{text-align:center;padding:32px 24px}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--primary);color:#fff;font-family:var(--font-display);font-size:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-weight:400}
+.step-icon{font-size:32px;margin-bottom:12px}
+.step h3{font-family:var(--font-display);font-size:20px;margin-bottom:8px;font-weight:400}
+.step p{color:var(--text2);font-size:14px}
+
+/* CAREGIVERS GRID */
+.caregivers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;margin-top:48px}
+.caregiver-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;transition:all 0.3s}
+.caregiver-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.cg-header{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);padding:24px;display:flex;align-items:center;gap:16px}
+.cg-avatar{width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,0.3);object-fit:cover;font-size:24px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;flex-shrink:0}
+.cg-name{font-size:18px;font-weight:600;color:#fff}
+.cg-role{font-size:13px;color:rgba(255,255,255,0.7)}
+.trust-score{background:var(--accent);color:#1a1a1a;font-size:12px;font-weight:700;padding:4px 10px;border-radius:50px;display:inline-block;margin-top:4px}
+.cg-body{padding:20px}
+.cg-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.cg-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+.cg-stat{text-align:center;background:var(--light);border-radius:8px;padding:8px}
+.cg-stat-num{font-weight:600;color:var(--primary);font-size:16px}
+.cg-stat-label{font-size:10px;color:var(--text3)}
+
+/* TESTIMONIALS */
+.testimonials-slider{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:48px}
+.testimonial{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:28px;box-shadow:var(--shadow)}
+.testimonial-text{font-family:var(--font-display);font-size:17px;font-style:italic;color:var(--text);margin-bottom:20px;line-height:1.7}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin-top:48px}
+.stat-card{text-align:center;background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:32px 24px;box-shadow:var(--shadow)}
+.stat-num{font-family:var(--font-display);font-size:48px;font-weight:400;color:var(--primary);display:block}
+.stat-label{color:var(--text2);font-size:14px;margin-top:4px}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:48px}
+.feature-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:28px;box-shadow:var(--shadow);transition:all 0.3s}
+.feature-card:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.feature-icon{width:52px;height:52px;border-radius:var(--radius-sm);background:var(--primary-pale);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px}
+.feature-card h3{font-family:var(--font-display);font-size:20px;margin-bottom:8px;font-weight:400}
+.feature-card p{color:var(--text2);font-size:14px;line-height:1.6}
+
+/* ========== AUTH PAGE ========== */
+#auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px;background:var(--lighter)}
+.auth-container{display:flex;background:var(--white);border-radius:24px;box-shadow:var(--shadow-lg);overflow:hidden;max-width:960px;width:100%;min-height:560px;border:1px solid var(--border)}
+.auth-left{flex:1;background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 100%);padding:48px;display:flex;flex-direction:column;justify-content:space-between;min-width:320px}
+.auth-left-title{font-family:var(--font-display);font-size:36px;color:#fff;line-height:1.3}
+.auth-left-title span{color:var(--accent)}
+.auth-left-features{list-style:none;margin-top:auto}
+.auth-left-features li{color:rgba(255,255,255,0.7);font-size:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:10px}
+.auth-left-features li::before{content:'✓';color:var(--primary-light);font-weight:700}
+.auth-right{flex:1;padding:48px;display:flex;flex-direction:column;justify-content:center}
+.auth-tabs{display:flex;gap:0;background:var(--light);border-radius:50px;padding:4px;margin-bottom:28px}
+.auth-tab{flex:1;padding:10px;text-align:center;border-radius:50px;cursor:pointer;font-size:14px;font-weight:500;color:var(--text2);transition:all 0.3s}
+.auth-tab.active{background:var(--primary);color:#fff}
+.auth-form h2{font-family:var(--font-display);font-size:28px;margin-bottom:8px;font-weight:400}
+.auth-form p{color:var(--text2);font-size:14px;margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:6px}
+.form-group input,.form-group select{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font-body);font-size:15px;color:var(--text);background:var(--lighter);transition:border 0.2s;outline:none}
+.form-group input:focus,.form-group select:focus{border-color:var(--primary)}
+.role-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.role-opt{border:2px solid var(--border);border-radius:var(--radius-sm);padding:12px 8px;text-align:center;cursor:pointer;transition:all 0.2s;font-size:13px;color:var(--text2)}
+.role-opt:hover{border-color:var(--primary);color:var(--primary)}
+.role-opt.selected{border-color:var(--primary);background:var(--primary-pale);color:var(--primary)}
+.role-opt-icon{font-size:24px;margin-bottom:4px}
+.form-error{color:var(--danger);font-size:13px;margin-top:4px}
+.form-success{color:var(--success);font-size:13px;margin-top:4px}
+@media(max-width:700px){.auth-container{flex-direction:column}.auth-left{min-width:unset;padding:32px}}
+
+/* ========== DASHBOARD ========== */
+#dashboard-page{display:flex;min-height:100vh;background:var(--light)}
+.sidebar{width:260px;background:var(--white);border-right:1px solid var(--border);flex-shrink:0;display:flex;flex-direction:column;position:fixed;top:0;bottom:0;z-index:50;transition:transform 0.3s}
+.sidebar-logo{padding:24px 24px 16px;border-bottom:1px solid var(--border)}
+.sidebar-logo-text{font-family:var(--font-display);font-size:24px;color:var(--primary)}
+.sidebar-logo-text span{color:var(--accent)}
+.sidebar-user{padding:16px 24px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.sidebar-user-info{min-width:0}
+.sidebar-user-name{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-user-role{font-size:12px;color:var(--text3)}
+.sidebar-nav{flex:1;padding:16px 12px;overflow-y:auto}
+.sidebar-section{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);padding:16px 12px 8px}
+.sidebar-link{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:var(--radius-sm);color:var(--text2);cursor:pointer;font-size:14px;transition:all 0.2s;margin-bottom:2px;text-decoration:none}
+.sidebar-link:hover{background:var(--primary-pale);color:var(--primary)}
+.sidebar-link.active{background:var(--primary);color:#fff}
+.sidebar-link .icon{font-size:18px;width:24px;text-align:center}
+.sidebar-bottom{padding:16px;border-top:1px solid var(--border)}
+.main-content{flex:1;margin-left:260px;padding:24px;min-height:100vh}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.page-title{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--text)}
+.breadcrumb{font-size:13px;color:var(--text3)}
+.dash-view{display:none}
+.dash-view.active{display:block}
+
+/* OVERVIEW */
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.metric-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:20px 24px;box-shadow:var(--shadow)}
+.metric-label{font-size:12px;color:var(--text3);font-weight:500;margin-bottom:8px}
+.metric-value{font-family:var(--font-display);font-size:32px;font-weight:400;color:var(--text);margin-bottom:4px}
+.metric-change{font-size:12px;color:var(--success)}
+.metric-change.negative{color:var(--danger)}
+.alert-list{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.alert-item{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;border-radius:var(--radius-sm);border-left:4px solid}
+.alert-item.urgent{background:#fff5f5;border-color:var(--danger)}
+.alert-item.info{background:#e6f0ff;border-color:#1a5bb5}
+.alert-item.success{background:#e8f5f0;border-color:var(--success)}
+.alert-item.warning{background:#fff8e6;border-color:var(--accent)}
+.alert-text h4{font-size:14px;font-weight:500;margin-bottom:2px}
+.alert-text p{font-size:13px;color:var(--text2)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:800px){.two-col{grid-template-columns:1fr}.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main-content{margin-left:0}}
+
+/* BOOKING */
+.booking-form{max-width:600px}
+.date-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.service-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:16px 0}
+.service-opt{border:2px solid var(--border);border-radius:var(--radius-sm);padding:16px;text-align:center;cursor:pointer;transition:all 0.2s}
+.service-opt:hover{border-color:var(--primary)}
+.service-opt.selected{border-color:var(--primary);background:var(--primary-pale)}
+.service-opt-icon{font-size:28px;margin-bottom:8px}
+.service-opt-name{font-size:13px;font-weight:500}
+.service-opt-price{font-size:12px;color:var(--text3)}
+
+/* TRACKING */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--border)}
+.timeline-item{position:relative;margin-bottom:24px}
+.timeline-dot{position:absolute;left:-28px;top:4px;width:16px;height:16px;border-radius:50%;border:2px solid var(--primary);background:var(--white)}
+.timeline-dot.done{background:var(--primary)}
+.timeline-dot.active{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px rgba(245,166,35,0.2)}
+.timeline-item h4{font-size:14px;font-weight:500;margin-bottom:4px}
+.timeline-item p{font-size:13px;color:var(--text2)}
+.timeline-time{font-size:12px;color:var(--text3);margin-top:2px}
+
+/* CHAT */
+.chat-container{display:flex;flex-direction:column;height:500px;background:var(--white);border-radius:var(--radius);border:1px solid var(--border)}
+.chat-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.chat-messages{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:75%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.5}
+.msg.user{align-self:flex-end;background:var(--primary);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--light);color:var(--text);border-bottom-left-radius:4px}
+.msg-time{font-size:11px;opacity:0.6;margin-top:4px;text-align:right}
+.chat-input{padding:16px;border-top:1px solid var(--border);display:flex;gap:10px}
+.chat-input input{flex:1;padding:10px 16px;border:1.5px solid var(--border);border-radius:50px;outline:none;font-size:14px;background:var(--lighter);color:var(--text)}
+.chat-input input:focus{border-color:var(--primary)}
+.typing{display:flex;gap:4px;align-items:center;padding:8px 12px}
+.typing-dot{width:8px;height:8px;border-radius:50%;background:var(--text3);animation:typing 1.2s infinite}
+.typing-dot:nth-child(2){animation-delay:0.2s}
+.typing-dot:nth-child(3){animation-delay:0.4s}
+@keyframes typing{0%,80%,100%{transform:scale(1);opacity:0.5}40%{transform:scale(1.2);opacity:1}}
+
+/* VOICE BTN */
+.voice-btn{position:fixed;bottom:32px;right:32px;z-index:200;width:60px;height:60px;border-radius:50%;background:var(--primary);color:#fff;border:none;cursor:pointer;font-size:24px;box-shadow:var(--shadow-lg);transition:all 0.3s;display:flex;align-items:center;justify-content:center}
+.voice-btn:hover{background:var(--primary-light);transform:scale(1.1)}
+.voice-btn.listening{background:var(--danger);animation:voicePulse 1s infinite}
+@keyframes voicePulse{0%,100%{box-shadow:0 0 0 0 rgba(229,62,62,0.4)}50%{box-shadow:0 0 0 20px rgba(229,62,62,0)}}
+.voice-tooltip{position:fixed;bottom:100px;right:32px;background:var(--dark);color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;z-index:200;animation:fadeIn 0.2s ease;pointer-events:none}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* EARNINGS */
+.earnings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.earn-card{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);border-radius:var(--radius);padding:24px;color:#fff}
+.earn-card h3{font-size:13px;opacity:0.8;margin-bottom:8px}
+.earn-card .num{font-family:var(--font-display);font-size:36px}
+.earn-card2{background:var(--white);border:1px solid var(--border)}
+.earn-card2 h3{color:var(--text3)}
+.earn-card2 .num{color:var(--text)}
+
+/* RATING */
+.rating-widget{display:flex;gap:4px;cursor:pointer}
+.rating-star{font-size:24px;color:#ddd;transition:color 0.1s;line-height:1}
+.rating-star.filled{color:var(--accent)}
+.rating-star:hover,.rating-star:hover~.rating-star{color:var(--accent)}
+
+/* ADMIN */
+.admin-table{width:100%;border-collapse:collapse;font-size:14px}
+.admin-table th{text-align:left;padding:12px 16px;font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border)}
+.admin-table td{padding:14px 16px;border-bottom:1px solid var(--border);color:var(--text2)}
+.admin-table tr:hover td{background:var(--light)}
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);background:var(--white)}
+.search-bar{display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.search-bar input{padding:10px 16px;border:1.5px solid var(--border);border-radius:50px;font-size:14px;min-width:240px;background:var(--lighter);color:var(--text);outline:none}
+.search-bar input:focus{border-color:var(--primary)}
+
+/* NOTIFICATIONS */
+.notif-list{display:flex;flex-direction:column;gap:12px}
+.notif-item{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;background:var(--white);border-radius:var(--radius-sm);border:1px solid var(--border);cursor:pointer;transition:all 0.2s}
+.notif-item:hover{border-color:var(--primary);background:var(--primary-pale)}
+.notif-item.unread{border-left:3px solid var(--primary)}
+.notif-icon{font-size:20px;margin-top:2px}
+.notif-text h4{font-size:14px;font-weight:500;margin-bottom:2px}
+.notif-text p{font-size:13px;color:var(--text2)}
+.notif-time{font-size:12px;color:var(--text3);margin-top:4px}
+
+/* PROFILE */
+.profile-header{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);border-radius:var(--radius);padding:32px;color:#fff;margin-bottom:24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.profile-avatar{width:100px;height:100px;border-radius:50%;border:4px solid rgba(255,255,255,0.4);font-size:40px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0}
+.profile-info h2{font-family:var(--font-display);font-size:28px;font-weight:400;margin-bottom:4px}
+.profile-info p{opacity:0.8;font-size:15px}
+.profile-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.profile-form{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:var(--dark);color:rgba(255,255,255,0.7);padding:64px 32px 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+@media(max-width:800px){.footer-grid{grid-template-columns:1fr 1fr}}
+.footer-brand p{color:rgba(255,255,255,0.5);font-size:14px;margin:12px 0 24px;line-height:1.7}
+.footer-col h4{color:#fff;font-size:14px;font-weight:600;margin-bottom:16px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:14px;transition:color 0.2s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{max-width:1100px;margin:32px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;font-size:13px;gap:12px;flex-wrap:wrap}
+.social-links{display:flex;gap:12px}
+.social-link{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:16px;color:rgba(255,255,255,0.6);cursor:pointer;transition:all 0.2s}
+.social-link:hover{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* Availability toggle */
+.toggle{position:relative;width:52px;height:28px;cursor:pointer}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:#ccc;border-radius:50px;transition:0.3s}
+.toggle-slider::before{content:'';position:absolute;width:22px;height:22px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:0.3s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.toggle input:checked+.toggle-slider{background:var(--primary)}
+.toggle input:checked+.toggle-slider::before{transform:translateX(24px)}
+
+/* Progress bar */
+.progress{height:6px;background:var(--light);border-radius:50px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;border-radius:50px;background:var(--primary);transition:width 0.5s ease}
+
+/* Mobile menu */
+.mobile-menu-btn{display:none;position:fixed;top:12px;left:12px;z-index:51;background:var(--primary);border:none;color:#fff;width:44px;height:44px;border-radius:var(--radius-sm);font-size:20px;cursor:pointer;align-items:center;justify-content:center}
+@media(max-width:800px){.mobile-menu-btn{display:flex}}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:49}
+.sidebar-overlay.show{display:block}
+
+/* Animate in */
+.animate-in{opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease}
+.animate-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loading-logo">Care<span>24</span></div>
+  <div class="heartbeat">
+    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+      <path d="M30 50s-20-14-20-28a14 14 0 0128 0 14 14 0 0128 0C46 36 30 50 30 50z" fill="#f5a623"/>
+    </svg>
+  </div>
+  <p style="color:rgba(255,255,255,0.6);font-size:14px">Preparing your care experience...</p>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- LOGO SPLASH (after Get Started) -->
+<div id="logo-splash">
+  <div class="splash-glow"></div>
+  <div class="splash-logo">Care<span>24</span></div>
+  <div class="splash-heart">♥</div>
+  <p style="color:rgba(255,255,255,0.5);font-size:15px;margin-top:8px">Because every elder deserves dignified care</p>
+</div>
+
+<!-- VOICE BUTTON -->
+<button class="voice-btn" id="voice-btn" title="Voice Assist" onclick="toggleVoice()">🎤</button>
+<div id="voice-tooltip" class="voice-tooltip hidden">Listening...</div>
+
+<!-- ============================================================ -->
+<!-- LANDING PAGE -->
+<!-- ============================================================ -->
+<div id="landing-page">
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">Care<span>24</span></div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button id="dark-toggle" onclick="toggleDark()">🌙</button>
+    <button class="btn btn-outline btn-sm" onclick="showAuth('login')">Sign In</button>
+    <button class="btn btn-primary btn-sm" onclick="startJourney()">Get Started</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="orb hero-orb orb1"></div>
+  <div class="orb hero-orb orb2"></div>
+  <div class="hero-content animate-in">
+    <div class="hero-eyebrow">🏥 Trusted by 50,000+ Families Across India</div>
+    <h1 class="hero-title">Because Every Elder Deserves <em>Dignified Care</em></h1>
+    <p class="hero-sub">Care24 connects families with verified, compassionate caregivers — intelligently matched in minutes, monitored in real-time, trusted completely.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="startJourney()">🚀 Get Started Free</button>
+      <button class="btn btn-outline" onclick="showDemo()">▶ Watch Demo</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num" data-count="50000">0</div><div class="hero-stat-label">Families Served</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-count="8500">0</div><div class="hero-stat-label">Verified Caregivers</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-count="98">0</div><div class="hero-stat-label">% Satisfaction</div></div>
+    </div>
+  </div>
+  <!-- Floating cards -->
+  <div style="position:absolute;right:5%;top:15%;display:flex;flex-direction:column;gap:16px" class="hero-visual">
+    <div class="float-card fc1" style="min-width:220px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div class="avatar" style="width:36px;height:36px;font-size:14px">PS</div>
+        <div><div style="font-weight:600;font-size:14px">Priya S. is nearby</div><div style="font-size:12px;color:var(--text3)">Certified Elder Care • ⭐ 4.9</div></div>
+      </div>
+      <div style="display:flex;gap:8px"><span class="badge badge-green">Available Now</span><span class="tag">ICU Trained</span></div>
+    </div>
+    <div class="float-card fc2" style="min-width:240px">
+      <div style="font-size:12px;color:var(--text3);margin-bottom:6px">🔔 Care Alert</div>
+      <div style="font-weight:600;font-size:14px">Medication Reminder</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px">Mr. Sharma's 8 PM insulin dose in 30 min</div>
+      <div style="margin-top:10px;display:flex;gap:8px"><button class="btn btn-primary btn-sm">Confirm</button><button class="btn btn-outline btn-sm">Snooze</button></div>
+    </div>
+    <div class="float-card fc3" style="min-width:200px">
+      <div style="font-size:12px;color:var(--text3);margin-bottom:8px">Trust Score</div>
+      <div style="font-family:var(--font-display);font-size:32px;color:var(--primary)">9.7<span style="font-size:16px;color:var(--text3)">/10</span></div>
+      <div class="progress"><div class="progress-fill" style="width:97%"></div></div>
+      <div style="font-size:12px;color:var(--text2);margin-top:6px">Background verified ✓ Trained ✓</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM SECTION -->
+<section id="problem" class="section">
+  <div class="container">
+    <div class="problem-story animate-in">
+      <div class="story-text">
+        <div class="section-label">The Real Problem</div>
+        <blockquote>"My father fell at 3 AM. I lived 400km away. I had no one to call, no way to know he was safe. That night changed everything."</blockquote>
+        <p style="color:rgba(255,255,255,0.5);font-size:14px;margin-top:16px">— Rajan M., Son of an 82-year-old patient</p>
+      </div>
+      <div class="story-visual">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(229,62,62,0.1);border-radius:8px;border-left:3px solid #e53e3e">
+            <span style="font-size:24px">📞</span>
+            <div style="color:rgba(255,255,255,0.8);font-size:14px">Cannot reach caregiver at midnight</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(229,62,62,0.1);border-radius:8px;border-left:3px solid #e53e3e">
+            <span style="font-size:24px">😰</span>
+            <div style="color:rgba(255,255,255,0.8);font-size:14px">No way to verify caregiver credentials</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(229,62,62,0.1);border-radius:8px;border-left:3px solid #e53e3e">
+            <span style="font-size:24px">💊</span>
+            <div style="color:rgba(255,255,255,0.8);font-size:14px">Missed medications go unnoticed for days</div>
+          </div>
+          <div style="text-align:center;padding:16px;background:rgba(245,166,35,0.1);border-radius:8px;border:1px solid rgba(245,166,35,0.3)">
+            <div style="font-family:var(--font-display);font-size:36px;color:var(--accent)">1 in 3</div>
+            <div style="color:rgba(255,255,255,0.6);font-size:13px">elderly Indians lack adequate care support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h2 class="section-title animate-in">The Challenges Families Face Every Day</h2>
+    <div class="problem-grid animate-in">
+      <div class="problem-card"><div class="problem-icon">🔍</div><h3>Finding Trusted Caregivers</h3><p>Families spend weeks searching through unreliable sources with no way to verify qualifications or background.</p></div>
+      <div class="problem-card"><div class="problem-icon">🚨</div><h3>Emergency Unpredictability</h3><p>Medical emergencies happen without warning. No alert system, no monitoring, no immediate response protocol.</p></div>
+      <div class="problem-card"><div class="problem-icon">📡</div><h3>Zero Continuous Monitoring</h3><p>Once a caregiver leaves, families are completely in the dark about their loved one's condition.</p></div>
+      <div class="problem-card"><div class="problem-icon">💔</div><h3>Isolation & Loneliness</h3><p>Elderly individuals suffer emotionally when separated from family with no companion or emotional support.</p></div>
+      <div class="problem-card"><div class="problem-icon">📋</div><h3>Unreliable Booking Systems</h3><p>WhatsApp and phone-based bookings lead to no-shows, confusion, and complete lack of accountability.</p></div>
+      <div class="problem-card"><div class="problem-icon">💸</div><h3>Hidden Costs & No Transparency</h3><p>Families often discover surprise charges with no visibility into what services were actually delivered.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES / SOLUTION -->
+<section id="features" class="section" style="background:var(--lighter)">
+  <div class="container">
+    <div class="section-centered animate-in">
+      <div class="section-label">Our Solution</div>
+      <h2 class="section-title">Everything You Need for Complete Peace of Mind</h2>
+      <p class="section-sub">Care24 is not just a booking platform — it's a complete caregiving ecosystem powered by smart technology and human compassion.</p>
+    </div>
+    <div class="features-grid animate-in">
+      <div class="feature-card"><div class="feature-icon">🤖</div><h3>Smart Care Matching</h3><p>AI-powered matching suggests the best caregivers based on medical needs, location, preferences, and real-time availability with an 94% compatibility score.</p></div>
+      <div class="feature-card"><div class="feature-icon">📍</div><h3>Real-time Service Tracking</h3><p>Know exactly when your caregiver arrives, what tasks they've completed, and when they leave — all in a live timeline.</p></div>
+      <div class="feature-card"><div class="feature-icon">🛡️</div><h3>Caregiver Trust Score</h3><p>Every caregiver is scored on background verification, training certifications, patient ratings, punctuality, and incident history.</p></div>
+      <div class="feature-card"><div class="feature-icon">🎤</div><h3>Voice Assistance for Elderly</h3><p>Elderly patients can call for help, check their schedule, or reach their caregiver using simple voice commands — no tech-savviness required.</p></div>
+      <div class="feature-card"><div class="feature-icon">👨‍👩‍👧</div><h3>Family Monitor Dashboard</h3><p>Families get a real-time view of all care activities, health updates, medication logs, and emergency alerts regardless of their location.</p></div>
+      <div class="feature-card"><div class="feature-icon">💬</div><h3>Emotional Companion Chat</h3><p>An AI companion that engages elderly users in friendly conversation, cognitive exercises, and emotional check-ins throughout the day.</p></div>
+      <div class="feature-card"><div class="feature-icon">⚠️</div><h3>Predictive Care Alerts</h3><p>Pattern analysis detects anomalies in daily routines and sends proactive alerts before problems become emergencies.</p></div>
+      <div class="feature-card"><div class="feature-icon">⭐</div><h3>Ratings & Reviews</h3><p>Transparent, verified reviews from real families. Every booking, every visit, every experience is rated and published.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="section">
+  <div class="container">
+    <div class="section-centered animate-in">
+      <div class="section-label">Process</div>
+      <h2 class="section-title">Care in 4 Simple Steps</h2>
+    </div>
+    <div class="steps animate-in">
+      <div class="step"><div class="step-num">1</div><div class="step-icon">👤</div><h3>Create Profile</h3><p>Tell us about your elderly family member — medical history, care preferences, and location.</p></div>
+      <div class="step"><div class="step-num">2</div><div class="step-icon">🔍</div><h3>Smart Match</h3><p>Our system instantly matches you with verified caregivers that fit your exact needs.</p></div>
+      <div class="step"><div class="step-num">3</div><div class="step-icon">📅</div><h3>Book & Confirm</h3><p>Select a schedule, choose service type, and confirm — all in under 3 minutes.</p></div>
+      <div class="step"><div class="step-num">4</div><div class="step-icon">📊</div><h3>Monitor & Relax</h3><p>Track care in real-time from anywhere. Get updates, alerts, and reports automatically.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED CAREGIVERS -->
+<section class="section" style="background:var(--lighter)">
+  <div class="container">
+    <div class="animate-in" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:0">
+      <div>
+        <div class="section-label">Our Team</div>
+        <h2 class="section-title" style="margin-bottom:0">Verified Caregivers You Can Trust</h2>
+      </div>
+      <button class="btn btn-outline" onclick="startJourney()">View All Caregivers →</button>
+    </div>
+    <div class="caregivers-grid animate-in" id="landing-caregivers"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="section-centered animate-in">
+      <div class="section-label">Stories</div>
+      <h2 class="section-title">Families Whose Lives We've Changed</h2>
+    </div>
+    <div class="testimonials-slider animate-in" id="testimonials-grid"></div>
+  </div>
+</section>
+
+<!-- LIVE STATS -->
+<section class="section" style="background:var(--dark);padding:80px 32px">
+  <div class="container">
+    <div class="section-centered animate-in">
+      <div class="section-label" style="color:var(--accent)">Impact</div>
+      <h2 class="section-title" style="color:#fff">Our Numbers Tell the Story</h2>
+    </div>
+    <div class="stats-grid animate-in">
+      <div class="stat-card" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.08)"><span class="stat-num" data-count="50000" style="color:var(--accent)">0</span><div class="stat-label" style="color:rgba(255,255,255,0.6)">Happy Families</div></div>
+      <div class="stat-card" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.08)"><span class="stat-num" data-count="8500" style="color:var(--accent)">0</span><div class="stat-label" style="color:rgba(255,255,255,0.6)">Verified Caregivers</div></div>
+      <div class="stat-card" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.08)"><span class="stat-num" data-count="120">0</span><div class="stat-label" style="color:rgba(255,255,255,0.6)">Cities Covered</div></div>
+      <div class="stat-card" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.08)"><span class="stat-num" data-count="98">0</span><div class="stat-label" style="color:rgba(255,255,255,0.6)">% Satisfaction Rate</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="section" style="background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%)">
+  <div class="container section-centered animate-in">
+    <h2 class="section-title" style="color:#fff;font-size:clamp(28px,4vw,52px)">Ready to Give Your Elder the Care They Deserve?</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.8);margin:0 auto 40px">Join 50,000+ families who trust Care24 every day. Get started for free — no commitment required.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-accent" onclick="startJourney()">🚀 Start Free Today</button>
+      <button class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border:2px solid rgba(255,255,255,0.3)" onclick="showAuth('login')">Sign In to Your Account</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="font-family:var(--font-display);font-size:32px;color:#fff">Care<span style="color:var(--accent)">24</span></div>
+      <p>India's most trusted elderly care platform. Connecting families with compassionate, verified caregivers since 2020.</p>
+      <div class="social-links">
+        <div class="social-link">🐦</div>
+        <div class="social-link">📘</div>
+        <div class="social-link">📸</div>
+        <div class="social-link">💼</div>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Services</h4><ul>
+      <li><a href="#">Medical Care</a></li>
+      <li><a href="#">Companion Care</a></li>
+      <li><a href="#">Post-Surgery</a></li>
+      <li><a href="#">Dementia Care</a></li>
+      <li><a href="#">Physiotherapy</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Company</h4><ul>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">Press</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Support</h4><ul>
+      <li><a href="#">Help Center</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Service</a></li>
+      <li><a href="#">Emergency: 1800-24-CARE</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 Care24. All rights reserved.</div>
+    <div>Made with ♥ for India's Elders</div>
+  </div>
+</footer>
+
+</div><!-- /landing-page -->
+
+<!-- ============================================================ -->
+<!-- AUTH PAGE -->
+<!-- ============================================================ -->
+<div id="auth-page" class="hidden">
+  <div class="auth-container">
+    <div class="auth-left">
+      <div>
+        <div style="font-family:var(--font-display);font-size:48px;color:var(--accent);margin-bottom:16px">♥</div>
+        <div class="auth-left-title">Join Care<span>24</span></div>
+        <p style="color:rgba(255,255,255,0.55);margin-top:12px;font-size:15px;line-height:1.7">The platform built to give you peace of mind about your elderly loved ones.</p>
+      </div>
+      <ul class="auth-left-features">
+        <li>Verified caregivers with Trust Score 9.0+</li>
+        <li>Real-time care tracking & updates</li>
+        <li>Emergency alert system 24/7</li>
+        <li>Family monitoring dashboard</li>
+        <li>AI-powered caregiver matching</li>
+        <li>Transparent pricing, no hidden fees</li>
+      </ul>
+    </div>
+    <div class="auth-right">
+      <div style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--text3);font-size:13px;margin-bottom:24px" onclick="showLanding()">← Back to home</div>
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="login-tab" onclick="switchAuthTab('login')">Sign In</div>
+        <div class="auth-tab" id="signup-tab" onclick="switchAuthTab('signup')">Create Account</div>
+      </div>
+      <!-- LOGIN FORM -->
+      <div id="login-form" class="auth-form">
+        <h2>Welcome Back</h2>
+        <p>Sign in to access your Care24 dashboard</p>
+        <div class="form-group"><label>Email Address</label><input type="email" id="login-email" placeholder="you@example.com" /></div>
+        <div class="form-group"><label>Password</label><input type="password" id="login-password" placeholder="••••••••" /></div>
+        <div id="login-error" class="form-error hidden"></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="doLogin()">Sign In →</button>
+        <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--text3)">
+          Demo logins: <br>
+          <b>user@care24.com</b> / password123 (User)<br>
+          <b>caregiver@care24.com</b> / password123 (Caregiver)<br>
+          <b>admin@care24.com</b> / password123 (Admin)
+        </div>
+      </div>
+      <!-- SIGNUP FORM -->
+      <div id="signup-form" class="auth-form hidden">
+        <h2>Create Your Account</h2>
+        <p>Join thousands of families using Care24</p>
+        <div style="margin-bottom:16px"><label style="display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:8px">I am a...</label>
+          <div class="role-selector">
+            <div class="role-opt selected" id="role-user" onclick="selectRole('user')"><div class="role-opt-icon">👨‍👩‍👧</div>Family</div>
+            <div class="role-opt" id="role-caregiver" onclick="selectRole('caregiver')"><div class="role-opt-icon">🧑‍⚕️</div>Caregiver</div>
+            <div class="role-opt" id="role-admin" onclick="selectRole('admin')"><div class="role-opt-icon">🛠️</div>Admin</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="form-group"><label>First Name</label><input type="text" id="signup-fname" placeholder="Rajan" /></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="signup-lname" placeholder="Sharma" /></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="signup-email" placeholder="you@example.com" /></div>
+        <div class="form-group"><label>Password</label><input type="password" id="signup-password" placeholder="At least 8 characters" /></div>
+        <div id="signup-error" class="form-error hidden"></div>
+        <div id="signup-success" class="form-success hidden"></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="doSignup()">Create Account →</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /auth-page -->
+
+<!-- ============================================================ -->
+<!-- DASHBOARD PAGE -->
+<!-- ============================================================ -->
+<div id="dashboard-page" class="hidden">
+  <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">Care<span>24</span> <span id="role-badge" class="badge badge-green" style="font-size:11px;margin-left:8px">User</span></div>
+    <div class="sidebar-user">
+      <div class="avatar" id="sidebar-avatar">U</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name" id="sidebar-name">Loading...</div>
+        <div class="sidebar-user-role" id="sidebar-role">Family Member</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+    <div class="sidebar-bottom">
+      <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center" onclick="doLogout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="main-content">
+    <div id="dash-views"></div>
+  </main>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCRIPTS -->
+<!-- ============================================================ -->
+<script>
+// ===== STATE =====
+let currentUser = null;
+let selectedRole = 'user';
+let voiceListening = false;
+let chatMessages = [];
+
+let USERS = [];
+let CAREGIVERS = [];
+let BOOKINGS_DATA = [];
+let TESTIMONIALS = [];
+let NOTIFICATIONS = [];
+
+// ===== INIT =====
+window.onload = async function() {
+  try {
+    const [cgRes, tRes] = await Promise.all([
+      fetch('/api/caregivers'),
+      fetch('/api/dashboard/testimonials')
+    ]);
+    if(cgRes.ok) CAREGIVERS = await cgRes.json();
+    if(tRes.ok) TESTIMONIALS = await tRes.json();
+  } catch (err) { }
+
+  setTimeout(() => {
+    document.getElementById('loading-screen').style.opacity = '0';
+    setTimeout(() => { document.getElementById('loading-screen').style.display = 'none'; }, 500);
+    initAnimations();
+    animateCounters();
+    renderCaregivers();
+    renderTestimonials();
+  }, 2200);
+  checkSession();
+};
+
+function checkSession() {
+  const saved = localStorage.getItem('care24_user');
+  if (saved) {
+    currentUser = JSON.parse(saved);
+    showDashboard();
+  }
+}
+
+// ===== NAVIGATION =====
+function showLanding() {
+  document.getElementById('landing-page').classList.remove('hidden');
+  document.getElementById('auth-page').classList.add('hidden');
+  document.getElementById('dashboard-page').classList.add('hidden');
+}
+
+function showAuth(tab) {
+  document.getElementById('landing-page').classList.add('hidden');
+  document.getElementById('auth-page').classList.remove('hidden');
+  document.getElementById('dashboard-page').classList.add('hidden');
+  if (tab) switchAuthTab(tab);
+}
+
+async function showDashboard() {
+  document.getElementById('landing-page').classList.add('hidden');
+  document.getElementById('auth-page').classList.add('hidden');
+  document.getElementById('dashboard-page').classList.remove('hidden');
+  
+  const token = localStorage.getItem('care24_token');
+  if (token) {
+    try {
+      const hdrs = { 'Authorization': `Bearer ${token}` };
+      const [bRes, nRes] = await Promise.all([
+        fetch('/api/bookings', { headers: hdrs }),
+        fetch('/api/dashboard/notifications', { headers: hdrs })
+      ]);
+      if(bRes.ok) BOOKINGS_DATA = await bRes.json();
+      if(nRes.ok) NOTIFICATIONS = await nRes.json();
+    } catch(e) {}
+  }
+  
+  renderDashboard();
+}
+
+function startJourney() {
+  const splash = document.getElementById('logo-splash');
+  splash.style.display = 'flex';
+  setTimeout(() => {
+    splash.style.opacity = '0';
+    splash.style.transition = 'opacity 0.5s';
+    setTimeout(() => {
+      splash.style.display = 'none';
+      splash.style.opacity = '1';
+      splash.style.transition = '';
+      showAuth('signup');
+    }, 500);
+  }, 2000);
+}
+
+function showDemo() {
+  alert('🎬 Demo video coming soon!\n\nFor now, explore the full platform by clicking "Get Started" and using the demo credentials:\n\nuser@care24.com / password123');
+}
+
+// ===== DARK MODE =====
+function toggleDark() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? '' : 'dark');
+  document.getElementById('dark-toggle').textContent = dark ? '🌙' : '☀️';
+  localStorage.setItem('care24_theme', dark ? 'light' : 'dark');
+}
+const savedTheme = localStorage.getItem('care24_theme');
+if (savedTheme === 'dark') { document.documentElement.setAttribute('data-theme','dark'); document.getElementById('dark-toggle').textContent = '☀️'; }
+
+// ===== AUTH =====
+function switchAuthTab(tab) {
+  document.getElementById('login-tab').classList.toggle('active', tab==='login');
+  document.getElementById('signup-tab').classList.toggle('active', tab==='signup');
+  document.getElementById('login-form').classList.toggle('hidden', tab!=='login');
+  document.getElementById('signup-form').classList.toggle('hidden', tab!=='signup');
+}
+
+function selectRole(r) {
+  selectedRole = r;
+  ['user','caregiver','admin'].forEach(id => {
+    document.getElementById('role-'+id).classList.toggle('selected', id===r);
+  });
+}
+
+async function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-password').value;
+  const err = document.getElementById('login-error');
+  err.classList.add('hidden');
+  if (!email || !pass) { err.textContent = 'Please fill in all fields'; err.classList.remove('hidden'); return; }
+  
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password: pass })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      currentUser = data;
+      localStorage.setItem('care24_user', JSON.stringify(data));
+      localStorage.setItem('care24_token', data.token);
+      showDashboard();
+    } else {
+      err.textContent = data.message || 'Invalid email or password.';
+      err.classList.remove('hidden');
+    }
+  } catch(error) {
+    // Fallback if server is not running or network fails
+    const user = USERS.find(u => u.email === email && u.password === pass);
+    if (!user) { err.textContent = 'Invalid demo credentials. Try standard: user@care24.com'; err.classList.remove('hidden'); return; }
+    currentUser = user;
+    localStorage.setItem('care24_user', JSON.stringify(user));
+    showDashboard();
+  }
+}
+
+async function doSignup() {
+  const fname = document.getElementById('signup-fname').value.trim();
+  const lname = document.getElementById('signup-lname').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const pass = document.getElementById('signup-password').value;
+  const err = document.getElementById('signup-error');
+  const suc = document.getElementById('signup-success');
+  err.classList.add('hidden'); suc.classList.add('hidden');
+  if (!fname || !lname || !email || !pass) { err.textContent = 'Please fill in all fields'; err.classList.remove('hidden'); return; }
+  if (pass.length < 8) { err.textContent = 'Password must be at least 8 characters'; err.classList.remove('hidden'); return; }
+  
+  try {
+    const roleCapitalized = selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1);
+    const res = await fetch('/api/auth/register', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: fname + ' ' + lname, email, password: pass, role: roleCapitalized })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      currentUser = data;
+      // Normalizing role for dashboard rendering
+      currentUser.role = data.role.toLowerCase();
+      localStorage.setItem('care24_user', JSON.stringify(currentUser));
+      localStorage.setItem('care24_token', data.token);
+      suc.textContent = '✓ Account created successfully! Redirecting...';
+      suc.classList.remove('hidden');
+      setTimeout(showDashboard, 1200);
+    } else {
+      err.textContent = data.message || 'Error creating account';
+      err.classList.remove('hidden');
+    }
+  } catch(error) {
+    if (USERS.find(u => u.email === email)) { err.textContent = 'Email already exists. Try signing in.'; err.classList.remove('hidden'); return; }
+    const newUser = { id: USERS.length+1, email, password: pass, role: selectedRole, name: fname+' '+lname, phone: '', location: 'Bengaluru' };
+    USERS.push(newUser);
+    currentUser = newUser;
+    localStorage.setItem('care24_user', JSON.stringify(newUser));
+    suc.textContent = '✓ Account created offline! Redirecting...';
+    suc.classList.remove('hidden');
+    setTimeout(showDashboard, 1200);
+  }
+}
+
+function doLogout() {
+  currentUser = null;
+  localStorage.removeItem('care24_user');
+  localStorage.removeItem('care24_token');
+  showLanding();
+}
+
+// ===== DASHBOARD =====
+const userNav = [
+  {label:'MAIN', items:[
+    {icon:'🏠', label:'Overview', view:'overview'},
+    {icon:'👤', label:'Patient Profile', view:'profile'},
+    {icon:'🔍', label:'Find Caregivers', view:'find'},
+    {icon:'📅', label:'Book Care', view:'booking'},
+    {icon:'📍', label:'Live Tracking', view:'tracking'},
+    {icon:'👨‍👩‍👧', label:'Family Monitor', view:'family'},
+    {icon:'💬', label:'Companion Chat', view:'chat'},
+  ]},
+  {label:'ACCOUNT', items:[
+    {icon:'🔔', label:'Notifications', view:'notifications'},
+    {icon:'⭐', label:'My Bookings', view:'bookings'},
+    {icon:'⚙️', label:'Settings', view:'settings'},
+  ]}
+];
+const caregiverNav = [
+  {label:'MAIN', items:[
+    {icon:'🏠', label:'Dashboard', view:'cg-overview'},
+    {icon:'👤', label:'My Profile', view:'cg-profile'},
+    {icon:'📅', label:'Manage Bookings', view:'cg-bookings'},
+    {icon:'📝', label:'Care Notes', view:'cg-notes'},
+    {icon:'💰', label:'Earnings', view:'cg-earnings'},
+    {icon:'⭐', label:'My Ratings', view:'cg-ratings'},
+  ]},
+  {label:'ACCOUNT', items:[
+    {icon:'🔔', label:'Notifications', view:'notifications'},
+    {icon:'⚙️', label:'Settings', view:'settings'},
+  ]}
+];
+const adminNav = [
+  {label:'ADMIN', items:[
+    {icon:'📊', label:'Analytics', view:'admin-analytics'},
+    {icon:'✅', label:'Verify Caregivers', view:'admin-verify'},
+    {icon:'👥', label:'Manage Users', view:'admin-users'},
+    {icon:'📋', label:'All Bookings', view:'admin-bookings'},
+    {icon:'🚨', label:'Complaints', view:'admin-complaints'},
+  ]},
+  {label:'SYSTEM', items:[
+    {icon:'🔔', label:'Notifications', view:'notifications'},
+    {icon:'⚙️', label:'Settings', view:'settings'},
+  ]}
+];
+
+function renderDashboard() {
+  const role = currentUser.role;
+  document.getElementById('sidebar-name').textContent = currentUser.name;
+  document.getElementById('sidebar-avatar').textContent = currentUser.name[0].toUpperCase();
+  document.getElementById('sidebar-role').textContent = role === 'user' ? 'Family Member' : role === 'caregiver' ? 'Caregiver' : 'Administrator';
+  document.getElementById('role-badge').textContent = role.charAt(0).toUpperCase()+role.slice(1);
+  const navData = role === 'user' ? userNav : role === 'caregiver' ? caregiverNav : adminNav;
+  const nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = navData.map(section => `
+    <div class="sidebar-section">${section.label}</div>
+    ${section.items.map(item => `<div class="sidebar-link" onclick="showView('${item.view}')" data-view="${item.view}"><span class="icon">${item.icon}</span>${item.label}</div>`).join('')}
+  `).join('');
+  const views = document.getElementById('dash-views');
+  if (role === 'user') views.innerHTML = getUserViews();
+  else if (role === 'caregiver') views.innerHTML = getCaregiverViews();
+  else views.innerHTML = getAdminViews();
+  const firstView = navData[0].items[0].view;
+  showView(firstView);
+  renderChatbotMessages();
+}
+
+function showView(view) {
+  document.querySelectorAll('.dash-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  const el = document.getElementById('view-'+view);
+  if (el) el.classList.add('active');
+  const link = document.querySelector(`[data-view="${view}"]`);
+  if (link) link.classList.add('active');
+  if (window.innerWidth < 800) { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebar-overlay').classList.remove('show'); }
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('show');
+}
+
+// ===== USER VIEWS =====
+function getUserViews() {
+  return `
+  <!-- OVERVIEW -->
+  <div class="dash-view" id="view-overview">
+    <div class="page-header">
+      <div><div class="breadcrumb">Dashboard</div><h1 class="page-title">Good morning, ${currentUser.name.split(' ')[0]} 👋</h1></div>
+      <button class="btn btn-primary btn-sm" onclick="showView('booking')">+ Book Care</button>
+    </div>
+    <div class="overview-grid">
+      <div class="metric-card"><div class="metric-label">Active Services</div><div class="metric-value">1</div><div class="metric-change">Priya Shetty on duty</div></div>
+      <div class="metric-card"><div class="metric-label">This Month's Hours</div><div class="metric-value">48</div><div class="metric-change">↑ 12% vs last month</div></div>
+      <div class="metric-card"><div class="metric-label">Total Bookings</div><div class="metric-value">12</div><div class="metric-change">Since joining</div></div>
+      <div class="metric-card"><div class="metric-label">Trust Score</div><div class="metric-value">9.8</div><div class="metric-change">Your caregiver's score</div></div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">🚨 Active Alerts</h3>
+        <div class="alert-list">
+          <div class="alert-item urgent"><span style="font-size:20px">💊</span><div class="alert-text"><h4>Medication Due</h4><p>8 PM insulin dose in 30 minutes</p></div></div>
+          <div class="alert-item warning"><span style="font-size:20px">🩺</span><div class="alert-text"><h4>Doctor Appointment</h4><p>Dr. Mehta on Jan 27 at 11 AM</p></div></div>
+          <div class="alert-item success"><span style="font-size:20px">✅</span><div class="alert-text"><h4>Morning Routine Complete</h4><p>All tasks done by 10:30 AM</p></div></div>
+          <div class="alert-item info"><span style="font-size:20px">📊</span><div class="alert-text"><h4>Weekly Report Ready</h4><p>View your father's health summary</p></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">⚡ Quick Actions</h3>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <button class="btn btn-primary" onclick="showView('booking')" style="justify-content:flex-start">📅 Book a Caregiver</button>
+          <button class="btn btn-outline" onclick="showView('find')" style="justify-content:flex-start">🔍 Find Caregivers</button>
+          <button class="btn btn-outline" onclick="showView('tracking')" style="justify-content:flex-start">📍 View Live Tracking</button>
+          <button class="btn btn-outline" onclick="showView('chat')" style="justify-content:flex-start">💬 Open Companion Chat</button>
+          <button class="btn btn-outline" onclick="showView('family')" style="justify-content:flex-start">👨‍👩‍👧 Family Monitor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="dash-view" id="view-profile">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Profile</div><h1 class="page-title">Patient Profile</h1></div>
+    <button class="btn btn-primary btn-sm" onclick="saveProfile()">Save Changes</button></div>
+    <div class="profile-header">
+      <div class="profile-avatar">👴</div>
+      <div class="profile-info"><h2>Mr. Ramesh Sharma</h2><p>82 years • Male • Blood Group: O+</p><div style="display:flex;gap:8px;margin-top:12px"><span class="badge" style="background:rgba(255,255,255,0.15);color:#fff">Diabetes Type 2</span><span class="badge" style="background:rgba(255,255,255,0.15);color:#fff">Hypertension</span><span class="badge" style="background:rgba(255,255,255,0.15);color:#fff">Arthritis</span></div></div>
+    </div>
+    <div class="two-col">
+      <div class="card"><h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">Personal Information</h3>
+        <div class="profile-form">
+          <div class="form-group"><label>Full Name</label><input type="text" value="Ramesh Sharma" /></div>
+          <div class="form-group"><label>Age</label><input type="number" value="82" /></div>
+          <div class="form-group"><label>Date of Birth</label><input type="date" value="1942-05-14" /></div>
+          <div class="form-group"><label>Gender</label><select><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="form-group"><label>Blood Group</label><input type="text" value="O+" /></div>
+          <div class="form-group"><label>Emergency Contact</label><input type="text" value="+91 98765 43210" /></div>
+        </div>
+      </div>
+      <div class="card"><h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">Medical History</h3>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div><div class="metric-label">Conditions</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="tag">Diabetes Type 2</span><span class="tag">Hypertension</span><span class="tag">Arthritis</span></div>
+          </div>
+          <div><div class="metric-label">Current Medications</div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+              <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 12px;background:var(--light);border-radius:8px"><span>Metformin 500mg</span><span style="color:var(--text3)">Twice daily</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 12px;background:var(--light);border-radius:8px"><span>Amlodipine 5mg</span><span style="color:var(--text3)">Once daily</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 12px;background:var(--light);border-radius:8px"><span>Insulin (Novomix)</span><span style="color:var(--text3)">8 PM</span></div>
+            </div>
+          </div>
+          <div><div class="metric-label">Allergies</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="tag" style="background:#fff0f0;color:var(--danger)">Penicillin</span><span class="tag" style="background:#fff0f0;color:var(--danger)">Sulfa drugs</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIND CAREGIVERS -->
+  <div class="dash-view" id="view-find">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Find Caregivers</div><h1 class="page-title">Smart Care Matching</h1></div></div>
+    <div class="card" style="margin-bottom:24px">
+      <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">🤖 AI Match Preferences</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+        <div class="form-group" style="margin:0"><label>Care Type</label><select><option>Companion Care</option><option>Medical Care</option><option>Post-Surgery</option><option>Dementia Care</option><option>Physiotherapy</option></select></div>
+        <div class="form-group" style="margin:0"><label>Location</label><input type="text" value="Bengaluru" /></div>
+        <div class="form-group" style="margin:0"><label>Min Rating</label><select><option>4.5+</option><option>4.0+</option><option>Any</option></select></div>
+        <div class="form-group" style="margin:0"><label>Availability</label><select><option>Available Now</option><option>Today</option><option>This Week</option></select></div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:16px" onclick="filterCaregivers()">🔍 Find Matches</button>
+    </div>
+    <div id="find-caregivers-grid" class="caregivers-grid"></div>
+  </div>
+
+  <!-- BOOKING -->
+  <div class="dash-view" id="view-booking">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Book Care</div><h1 class="page-title">Book a Caregiver</h1></div></div>
+    <div class="card booking-form">
+      <h3 style="font-family:var(--font-display);font-size:20px;font-weight:400;margin-bottom:20px">Select Service Type</h3>
+      <div class="service-options">
+        <div class="service-opt selected" onclick="selectService(this,'Companion Care')"><div class="service-opt-icon">🤝</div><div class="service-opt-name">Companion Care</div><div class="service-opt-price">₹400-600/hr</div></div>
+        <div class="service-opt" onclick="selectService(this,'Medical Care')"><div class="service-opt-icon">🩺</div><div class="service-opt-name">Medical Care</div><div class="service-opt-price">₹600-900/hr</div></div>
+        <div class="service-opt" onclick="selectService(this,'Post-Surgery')"><div class="service-opt-icon">🏥</div><div class="service-opt-name">Post-Surgery</div><div class="service-opt-price">₹700-1000/hr</div></div>
+        <div class="service-opt" onclick="selectService(this,'Physiotherapy')"><div class="service-opt-icon">💪</div><div class="service-opt-name">Physiotherapy</div><div class="service-opt-price">₹500-700/hr</div></div>
+        <div class="service-opt" onclick="selectService(this,'Dementia Care')"><div class="service-opt-icon">🧠</div><div class="service-opt-name">Dementia Care</div><div class="service-opt-price">₹800-1200/hr</div></div>
+        <div class="service-opt" onclick="selectService(this,'Night Duty')"><div class="service-opt-icon">🌙</div><div class="service-opt-name">Night Duty</div><div class="service-opt-price">₹2000-3000/night</div></div>
+      </div>
+      <div style="margin-bottom:20px"><label style="display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:8px">Select Caregiver</label>
+        <select style="width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:8px;font-size:15px;background:var(--lighter);color:var(--text)">
+          <option>Priya Shetty ⭐ 4.9 — Trust Score 9.8</option>
+          <option>Anjali Nair ⭐ 4.8 — Trust Score 9.6</option>
+          <option>Kavitha Menon ⭐ 4.7 — Trust Score 9.2</option>
+        </select>
+      </div>
+      <div class="date-grid">
+        <div class="form-group"><label>Date</label><input type="date" id="book-date" /></div>
+        <div class="form-group"><label>Start Time</label><input type="time" id="book-time" value="09:00" /></div>
+        <div class="form-group"><label>Duration</label><select><option>2 hours</option><option>4 hours</option><option>6 hours</option><option>8 hours</option><option>12 hours</option></select></div>
+        <div class="form-group"><label>Location</label><input type="text" value="Bengaluru, Karnataka" /></div>
+      </div>
+      <div class="form-group"><label>Special Instructions</label><textarea style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:8px;font-size:15px;background:var(--lighter);color:var(--text);resize:vertical;min-height:80px;font-family:var(--font-body)" placeholder="Any special care requirements, medical notes, or instructions..."></textarea></div>
+      <div style="background:var(--primary-pale);border-radius:var(--radius-sm);padding:16px;margin-bottom:20px;border:1px solid var(--border)">
+        <div style="font-size:13px;color:var(--text2)">Estimated Cost: <strong style="color:var(--primary);font-size:18px">₹3,200 – ₹4,800</strong> <span style="font-size:12px">(8 hrs Companion Care)</span></div>
+      </div>
+      <button class="btn btn-primary" onclick="confirmBooking()">✅ Confirm Booking</button>
+    </div>
+  </div>
+
+  <!-- LIVE TRACKING -->
+  <div class="dash-view" id="view-tracking">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Live Tracking</div><h1 class="page-title">Live Care Tracking</h1></div></div>
+    <div class="two-col">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <div class="avatar" style="background:var(--primary);color:#fff">PS</div>
+          <div><div style="font-weight:600">Priya Shetty</div><div style="font-size:13px;color:var(--text3)">On duty since 9:00 AM</div></div>
+          <span class="badge badge-green" style="margin-left:auto">● Active</span>
+        </div>
+        <div style="background:var(--primary-pale);border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:14px">
+          📍 Currently at: <strong>12 MG Road, Bengaluru</strong> (patient's home)
+        </div>
+        <h4 style="font-size:14px;font-weight:500;margin-bottom:16px">Today's Timeline</h4>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-dot done"></div><h4>Arrived at home</h4><p>Morning greeting, vital signs check</p><div class="timeline-time">9:00 AM ✓</div></div>
+          <div class="timeline-item"><div class="timeline-dot done"></div><h4>Morning medication</h4><p>Metformin & Amlodipine administered</p><div class="timeline-time">9:15 AM ✓</div></div>
+          <div class="timeline-item"><div class="timeline-dot done"></div><h4>Breakfast & morning walk</h4><p>Oatmeal, OJ. 20-min walk in garden</p><div class="timeline-time">10:00 AM ✓</div></div>
+          <div class="timeline-item"><div class="timeline-dot done"></div><h4>Physiotherapy exercises</h4><p>15 min daily exercise routine</p><div class="timeline-time">11:30 AM ✓</div></div>
+          <div class="timeline-item"><div class="timeline-dot active"></div><h4>Companion time</h4><p>Reading, conversation, TV</p><div class="timeline-time">2:00 PM — In Progress</div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><h4>Evening medication & dinner</h4><p>Insulin + evening meal</p><div class="timeline-time">7:30 PM</div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><h4>End of shift</h4><p>Handover report</p><div class="timeline-time">9:00 PM</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">📊 Today's Vitals</h3>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:14px;color:var(--text2)">Blood Pressure</span>
+              <span style="font-weight:600;color:var(--success)">128/82 mmHg ✓</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:14px;color:var(--text2)">Blood Sugar</span>
+              <span style="font-weight:600;color:var(--accent)">148 mg/dL ⚠</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:14px;color:var(--text2)">Heart Rate</span>
+              <span style="font-weight:600;color:var(--success)">72 bpm ✓</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:14px;color:var(--text2)">SpO2</span>
+              <span style="font-weight:600;color:var(--success)">97% ✓</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:14px;color:var(--text2)">Temperature</span>
+              <span style="font-weight:600;color:var(--success)">36.8°C ✓</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:12px">Mood & Activity</h3>
+          <div style="font-size:32px;margin-bottom:8px">😊</div>
+          <div style="font-size:14px;color:var(--text2)">Mr. Sharma is in <strong style="color:var(--success)">good spirits</strong> today. Engaged well during physiotherapy and conversation.</div>
+          <div style="margin-top:12px;background:var(--light);border-radius:8px;padding:12px;font-size:13px;color:var(--text2);font-style:italic">"Had a great conversation about cricket. Patient seems happy and comfortable." — Priya, 2:10 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAMILY MONITOR -->
+  <div class="dash-view" id="view-family">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Family Monitor</div><h1 class="page-title">Family Monitoring Panel</h1></div>
+    <span class="badge badge-green">● Live Updates</span></div>
+    <div style="background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);border-radius:var(--radius);padding:28px;color:#fff;margin-bottom:24px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px">
+        <div><h3 style="font-size:14px;opacity:0.8;margin-bottom:4px">Currently Monitoring</h3><div style="font-family:var(--font-display);font-size:28px">Mr. Ramesh Sharma</div><div style="opacity:0.7;font-size:14px;margin-top:4px">82 years • Koramangala, Bengaluru</div></div>
+        <div style="text-align:right"><div style="font-size:13px;opacity:0.7">Care Status</div><div style="font-size:20px;font-weight:600;margin-top:4px">🟢 All Good</div><div style="font-size:12px;opacity:0.7;margin-top:4px">Last updated 2 min ago</div></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px">
+      <div class="metric-card"><div class="metric-label">Today's Meals</div><div class="metric-value">2/3</div><div class="metric-change">Dinner at 7:30 PM</div></div>
+      <div class="metric-card"><div class="metric-label">Medications</div><div class="metric-value">2/3</div><div class="metric-change">Insulin due at 8 PM</div></div>
+      <div class="metric-card"><div class="metric-label">Activity Today</div><div class="metric-value">42 min</div><div class="metric-change">↑ Above target</div></div>
+      <div class="metric-card"><div class="metric-label">Current Caregiver</div><div class="metric-value" style="font-size:18px">Priya S.</div><div class="metric-change">Trust Score: 9.8</div></div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">📋 Today's Activity Log</h3>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${[['9:00 AM','Caregiver arrived, vital check','✓'],['9:15 AM','Morning medications given','✓'],['10:00 AM','Breakfast completed (oatmeal)','✓'],['10:30 AM','Morning walk — 20 mins','✓'],['11:30 AM','Physiotherapy exercises','✓'],['1:00 PM','Lunch completed','✓'],['2:00 PM','Rest & companion time','●'],['7:30 PM','Evening meds + dinner','◷'],['9:00 PM','End of shift','◷']].map(([t,a,s])=>`
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--light);border-radius:8px">
+            <span style="font-size:12px;color:var(--text3);min-width:60px">${t}</span>
+            <span style="font-size:13px;flex:1">${a}</span>
+            <span style="color:${s==='✓'?'var(--success)':s==='●'?'var(--accent)':'var(--text3)'}">${s}</span>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">👨‍👩‍👧 Family Members Access</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:8px">
+            <div class="avatar" style="background:#e6f0ff;color:#1a5bb5">RS</div>
+            <div style="flex:1"><div style="font-weight:500;font-size:14px">Rajan Sharma</div><div style="font-size:12px;color:var(--text3)">Primary contact • Full access</div></div>
+            <span class="badge badge-green">Active</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:8px">
+            <div class="avatar" style="background:#fff0f0;color:#e53e3e">PS</div>
+            <div style="flex:1"><div style="font-weight:500;font-size:14px">Pooja Sharma</div><div style="font-size:12px;color:var(--text3)">Daughter • View only</div></div>
+            <span class="badge badge-amber">Invited</span>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm">+ Invite Family Member</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="dash-view" id="view-chat">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Companion Chat</div><h1 class="page-title">AI Companion Chat</h1></div></div>
+    <div class="chat-container" id="chat-container">
+      <div class="chat-header">
+        <div class="avatar" style="background:var(--primary-pale);color:var(--primary)">🤖</div>
+        <div><div style="font-weight:600;font-size:14px">Sahaya — AI Companion</div><div style="font-size:12px;color:var(--success)">● Online</div></div>
+        <div style="margin-left:auto;font-size:12px;color:var(--text3)">Powered by Care24 AI</div>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-input">
+        <input type="text" id="chat-input-field" placeholder="Type a message... or ask about health, care, or just chat" onkeydown="if(event.key==='Enter')sendChat()" />
+        <button class="btn btn-primary btn-sm" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div class="dash-view" id="view-notifications">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Notifications</div><h1 class="page-title">Notifications</h1></div>
+    <button class="btn btn-outline btn-sm" onclick="markAllRead()">Mark all read</button></div>
+    <div class="notif-list" id="notif-list"></div>
+  </div>
+
+  <!-- BOOKINGS -->
+  <div class="dash-view" id="view-bookings">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → My Bookings</div><h1 class="page-title">My Bookings</h1></div>
+    <button class="btn btn-primary btn-sm" onclick="showView('booking')">+ New Booking</button></div>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Booking ID</th><th>Service</th><th>Caregiver</th><th>Date & Time</th><th>Duration</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>${BOOKINGS_DATA.map(b=>`<tr>
+          <td style="font-family:monospace;font-size:13px">${b.id}</td>
+          <td>${b.service}</td>
+          <td>${b.caregiver}</td>
+          <td>${b.date} ${b.time}</td>
+          <td>${b.duration}</td>
+          <td>₹${b.amount.toLocaleString()}</td>
+          <td><span class="badge ${b.status==='active'?'badge-green':b.status==='completed'?'badge-blue':'badge-amber'}">${b.status}</span></td>
+          <td><button class="btn btn-outline btn-sm">View</button></td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div style="margin-top:24px"><div class="card" style="max-width:400px">
+      <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">Rate Your Last Service</h3>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <div class="avatar" style="background:var(--primary);color:#fff">AN</div>
+        <div><div style="font-weight:500">Anjali Nair</div><div style="font-size:13px;color:var(--text3)">Jan 20 • Medical Care</div></div>
+      </div>
+      <div class="rating-widget" id="rating-stars" onclick="handleRating(event)">
+        <div class="rating-star filled" data-v="1">★</div>
+        <div class="rating-star filled" data-v="2">★</div>
+        <div class="rating-star filled" data-v="3">★</div>
+        <div class="rating-star filled" data-v="4">★</div>
+        <div class="rating-star" data-v="5">★</div>
+      </div>
+      <div class="form-group" style="margin-top:12px"><textarea style="width:100%;padding:10px;border:1.5px solid var(--border);border-radius:8px;resize:vertical;font-family:var(--font-body);font-size:14px;background:var(--lighter);color:var(--text)" rows="3" placeholder="Share your experience..."></textarea></div>
+      <button class="btn btn-primary btn-sm" onclick="submitRating()">Submit Review</button>
+    </div></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="dash-view" id="view-settings">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Settings</div><h1 class="page-title">Account Settings</h1></div></div>
+    <div class="two-col">
+      <div class="card"><h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">Personal Details</h3>
+        <div class="form-group"><label>Full Name</label><input type="text" value="${currentUser.name}" /></div>
+        <div class="form-group"><label>Email</label><input type="email" value="${currentUser.email}" /></div>
+        <div class="form-group"><label>Phone</label><input type="tel" value="${currentUser.phone||'+91 98765 43210'}" /></div>
+        <div class="form-group"><label>City</label><input type="text" value="${currentUser.location||'Bengaluru'}" /></div>
+        <button class="btn btn-primary btn-sm" onclick="saveProfile()">Save Changes</button>
+      </div>
+      <div class="card"><h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">Preferences</h3>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:14px;font-weight:500">Dark Mode</div><div style="font-size:12px;color:var(--text3)">Switch to dark theme</div></div><label class="toggle"><input type="checkbox" onchange="toggleDark()" ${document.documentElement.getAttribute('data-theme')==='dark'?'checked':''}><div class="toggle-slider"></div></label></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:14px;font-weight:500">Email Notifications</div><div style="font-size:12px;color:var(--text3)">Receive booking updates</div></div><label class="toggle"><input type="checkbox" checked><div class="toggle-slider"></div></label></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:14px;font-weight:500">SMS Alerts</div><div style="font-size:12px;color:var(--text3)">Emergency & care alerts</div></div><label class="toggle"><input type="checkbox" checked><div class="toggle-slider"></div></label></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:14px;font-weight:500">Predictive Alerts</div><div style="font-size:12px;color:var(--text3)">AI-powered health alerts</div></div><label class="toggle"><input type="checkbox" checked><div class="toggle-slider"></div></label></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  `;
+}
+
+// ===== CAREGIVER VIEWS =====
+function getCaregiverViews() {
+  const cg = CAREGIVERS[0];
+  return `
+  <!-- CAREGIVER OVERVIEW -->
+  <div class="dash-view" id="view-cg-overview">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard</div><h1 class="page-title">Welcome, ${currentUser.name.split(' ')[0]} 👋</h1></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="font-size:14px;color:var(--text2)">Availability</span>
+      <label class="toggle"><input type="checkbox" checked onchange="toggleAvailability(this)"><div class="toggle-slider"></div></label>
+      <span id="avail-status" class="badge badge-green">Available</span>
+    </div></div>
+    <div class="overview-grid">
+      <div class="metric-card"><div class="metric-label">Today's Bookings</div><div class="metric-value">2</div><div class="metric-change">1 active, 1 upcoming</div></div>
+      <div class="metric-card"><div class="metric-label">This Week's Earnings</div><div class="metric-value">₹12,400</div><div class="metric-change metric-change">↑ 18% vs last week</div></div>
+      <div class="metric-card"><div class="metric-label">My Rating</div><div class="metric-value">4.9 ⭐</div><div class="metric-change">127 reviews</div></div>
+      <div class="metric-card"><div class="metric-label">Trust Score</div><div class="metric-value">9.8</div><div class="metric-change">Top 5% nationwide</div></div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">📅 Today's Schedule</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="padding:16px;background:var(--primary-pale);border-radius:8px;border-left:3px solid var(--primary)">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong style="font-size:14px">Mr. Ramesh Sharma</strong><span class="badge badge-green">Active</span></div>
+            <div style="font-size:13px;color:var(--text2)">9:00 AM – 9:00 PM • Companion Care<br>12 MG Road, Koramangala</div>
+          </div>
+          <div style="padding:16px;background:var(--light);border-radius:8px;border-left:3px solid var(--accent)">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong style="font-size:14px">Mrs. Lata Rao</strong><span class="badge badge-amber">Tomorrow</span></div>
+            <div style="font-size:13px;color:var(--text2)">10:00 AM – 4:00 PM • Post-Surgery Care<br>45 Brigade Road, Bengaluru</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">🔔 Pending Requests</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="padding:14px;border:1px solid var(--border);border-radius:8px">
+            <div style="font-size:14px;font-weight:500;margin-bottom:4px">Sanjay K. — Companion Care</div>
+            <div style="font-size:13px;color:var(--text2);margin-bottom:12px">Jan 29 • 8 hrs • ₹4,000</div>
+            <div style="display:flex;gap:8px"><button class="btn btn-primary btn-sm" onclick="acceptBooking(this,'Sanjay K.')">✓ Accept</button><button class="btn btn-danger btn-sm" onclick="rejectBooking(this)">✗ Decline</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAREGIVER PROFILE -->
+  <div class="dash-view" id="view-cg-profile">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → My Profile</div><h1 class="page-title">My Profile</h1></div>
+    <button class="btn btn-primary btn-sm" onclick="saveProfile()">Save Changes</button></div>
+    <div class="profile-header">
+      <div class="profile-avatar">👩‍⚕️</div>
+      <div class="profile-info">
+        <h2>${currentUser.name}</h2>
+        <p>Certified Elder Care Specialist • 6 years experience</p>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <div class="trust-score">Trust Score: 9.8</div>
+          <span class="badge" style="background:rgba(255,255,255,0.15);color:#fff">✓ Background Verified</span>
+          <span class="badge" style="background:rgba(255,255,255,0.15);color:#fff">✓ Training Certified</span>
+        </div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card"><h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">Professional Details</h3>
+        <div class="form-group"><label>Full Name</label><input type="text" value="${currentUser.name}" /></div>
+        <div class="form-group"><label>Specialization</label><input type="text" value="Elder Care, Dementia Care, Post-Surgery" /></div>
+        <div class="form-group"><label>Years of Experience</label><input type="number" value="6" /></div>
+        <div class="form-group"><label>Certifications</label><input type="text" value="BSc Nursing, ICU Care Certificate" /></div>
+        <div class="form-group"><label>Service Areas</label><input type="text" value="Bengaluru — Koramangala, HSR, Whitefield" /></div>
+        <div class="form-group"><label>Hourly Rate (₹)</label><input type="number" value="500" /></div>
+      </div>
+      <div class="card"><h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">Skills & Services</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+          ${['ICU Trained','Dementia Care','Physiotherapy','Wound Care','Medication Management','Personal Hygiene','Meal Preparation','Mobility Assistance'].map(s=>`<span class="tag">${s}</span>`).join('')}
+        </div>
+        <h4 style="font-size:14px;font-weight:500;margin-bottom:12px">Verification Status</h4>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${[['Government ID','Verified','✓'],['Police Clearance','Verified','✓'],['Medical License','Verified','✓'],['Training Certificate','Verified','✓'],['Reference Check','Verified','✓']].map(([l,s,i])=>`<div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 12px;background:var(--primary-pale);border-radius:8px"><span>${l}</span><span style="color:var(--success);font-weight:500">${i} ${s}</span></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAREGIVER BOOKINGS -->
+  <div class="dash-view" id="view-cg-bookings">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Manage Bookings</div><h1 class="page-title">Manage Bookings</h1></div></div>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Patient</th><th>Service</th><th>Date & Time</th><th>Duration</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr><td>Mr. Ramesh Sharma</td><td>Companion Care</td><td>Jan 25 • 9:00 AM</td><td>12 hrs</td><td>₹6,000</td><td><span class="badge badge-green">Active</span></td><td><button class="btn btn-outline btn-sm" onclick="updateStatus('Active','Complete')">Mark Complete</button></td></tr>
+          <tr><td>Mrs. Lata Rao</td><td>Post-Surgery</td><td>Jan 26 • 10:00 AM</td><td>6 hrs</td><td>₹4,800</td><td><span class="badge badge-amber">Upcoming</span></td><td><button class="btn btn-outline btn-sm">View Details</button></td></tr>
+          <tr><td>Mr. Gopal Iyer</td><td>Medical Care</td><td>Jan 23 • 8:00 AM</td><td>8 hrs</td><td>₹5,600</td><td><span class="badge badge-blue">Completed</span></td><td><button class="btn btn-outline btn-sm">View Notes</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CARE NOTES -->
+  <div class="dash-view" id="view-cg-notes">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Care Notes</div><h1 class="page-title">Care Notes</h1></div></div>
+    <div class="card" style="max-width:700px">
+      <h3 style="font-family:var(--font-display);font-size:20px;font-weight:400;margin-bottom:16px">Add Care Note</h3>
+      <div class="form-group"><label>Patient</label><select style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:8px;background:var(--lighter);color:var(--text);font-size:15px"><option>Mr. Ramesh Sharma (Active)</option><option>Mrs. Lata Rao (Upcoming)</option></select></div>
+      <div class="form-group"><label>Visit Date & Time</label><input type="datetime-local" /></div>
+      <div class="form-group"><label>Vitals Recorded</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <input placeholder="BP (e.g. 128/82)" style="padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;background:var(--lighter);color:var(--text)" />
+          <input placeholder="Blood Sugar (mg/dL)" style="padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;background:var(--lighter);color:var(--text)" />
+          <input placeholder="Heart Rate (bpm)" style="padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;background:var(--lighter);color:var(--text)" />
+          <input placeholder="Temperature (°C)" style="padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;background:var(--lighter);color:var(--text)" />
+        </div>
+      </div>
+      <div class="form-group"><label>Care Activities</label><textarea style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:8px;resize:vertical;min-height:100px;font-family:var(--font-body);font-size:14px;background:var(--lighter);color:var(--text)" placeholder="Describe activities performed today..."></textarea></div>
+      <div class="form-group"><label>Patient Mood</label>
+        <div style="display:flex;gap:12px;margin-top:6px">
+          ${['😞 Low','😐 Neutral','🙂 Good','😊 Great','😄 Excellent'].map((m,i)=>`<div onclick="selectMood(this)" style="padding:8px 14px;border:2px solid var(--border);border-radius:8px;cursor:pointer;font-size:13px;transition:all 0.2s" ${i===2?'style="padding:8px 14px;border:2px solid var(--primary);background:var(--primary-pale);border-radius:8px;cursor:pointer;font-size:13px"':''}>${m}</div>`).join('')}
+        </div>
+      </div>
+      <div class="form-group"><label>Additional Notes</label><textarea style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:8px;resize:vertical;min-height:80px;font-family:var(--font-body);font-size:14px;background:var(--lighter);color:var(--text)" placeholder="Any concerns, observations, or instructions for next visit..."></textarea></div>
+      <button class="btn btn-primary" onclick="saveCareNote()">💾 Save Care Note</button>
+    </div>
+  </div>
+
+  <!-- EARNINGS -->
+  <div class="dash-view" id="view-cg-earnings">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Earnings</div><h1 class="page-title">Earnings Dashboard</h1></div></div>
+    <div class="earnings-grid">
+      <div class="earn-card"><h3>Total Earned (All Time)</h3><div class="num">₹4.2L</div></div>
+      <div class="earn-card earn-card2 card"><h3>This Month</h3><div class="num" style="color:var(--primary)">₹38,400</div></div>
+      <div class="earn-card earn-card2 card"><h3>This Week</h3><div class="num" style="color:var(--primary)">₹12,400</div></div>
+      <div class="earn-card earn-card2 card"><h3>Pending Payout</h3><div class="num" style="color:var(--accent)">₹8,200</div></div>
+    </div>
+    <div class="card">
+      <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">Recent Transactions</h3>
+      <table class="admin-table">
+        <thead><tr><th>Date</th><th>Patient</th><th>Service</th><th>Hours</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Jan 25</td><td>Mr. R. Sharma</td><td>Companion Care</td><td>12</td><td style="color:var(--success);font-weight:500">₹6,000</td><td><span class="badge badge-green">Paid</span></td></tr>
+          <tr><td>Jan 23</td><td>Mr. G. Iyer</td><td>Medical Care</td><td>8</td><td style="color:var(--success);font-weight:500">₹5,600</td><td><span class="badge badge-green">Paid</span></td></tr>
+          <tr><td>Jan 20</td><td>Mrs. S. Pillai</td><td>Post-Surgery</td><td>6</td><td style="color:var(--accent);font-weight:500">₹8,200</td><td><span class="badge badge-amber">Pending</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CG RATINGS -->
+  <div class="dash-view" id="view-cg-ratings">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → My Ratings</div><h1 class="page-title">Ratings & Reviews</h1></div></div>
+    <div class="two-col">
+      <div class="card" style="text-align:center">
+        <div style="font-family:var(--font-display);font-size:72px;color:var(--primary)">4.9</div>
+        <div class="stars" style="font-size:28px">★★★★★</div>
+        <div style="color:var(--text2);margin-top:8px">127 verified reviews</div>
+        <div class="progress" style="margin-top:20px"><div class="progress-fill" style="width:98%"></div></div>
+        <div style="font-size:13px;color:var(--text3);margin-top:6px">98% positive</div>
+      </div>
+      <div class="card">
+        <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">Recent Reviews</h3>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="padding:14px;border:1px solid var(--border);border-radius:8px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong style="font-size:14px">Rajan Sharma</strong><span class="stars">★★★★★</span></div><div style="font-size:13px;color:var(--text2);font-style:italic">"Priya is absolutely wonderful. My father loves her. She's punctual, professional, and genuinely caring."</div><div style="font-size:12px;color:var(--text3);margin-top:6px">Jan 23, 2025</div></div>
+          <div style="padding:14px;border:1px solid var(--border);border-radius:8px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong style="font-size:14px">Deepa K.</strong><span class="stars">★★★★★</span></div><div style="font-size:13px;color:var(--text2);font-style:italic">"Best caregiver we've had. My mother-in-law improved significantly under her care."</div><div style="font-size:12px;color:var(--text3);margin-top:6px">Jan 18, 2025</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS (shared) -->
+  <div class="dash-view" id="view-notifications">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Notifications</div><h1 class="page-title">Notifications</h1></div>
+    <button class="btn btn-outline btn-sm" onclick="markAllRead()">Mark all read</button></div>
+    <div class="notif-list" id="notif-list"></div>
+  </div>
+
+  <!-- SETTINGS (shared) -->
+  <div class="dash-view" id="view-settings">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Settings</div><h1 class="page-title">Account Settings</h1></div></div>
+    <div class="card" style="max-width:500px">
+      <div class="form-group"><label>Full Name</label><input type="text" value="${currentUser.name}" /></div>
+      <div class="form-group"><label>Email</label><input type="email" value="${currentUser.email}" /></div>
+      <div class="form-group"><label>Phone</label><input type="tel" value="+91 87654 32109" /></div>
+      <div class="form-group"><label>City</label><input type="text" value="Bengaluru" /></div>
+      <button class="btn btn-primary btn-sm" onclick="saveProfile()">Save Changes</button>
+    </div>
+  </div>
+  `;
+}
+
+// ===== ADMIN VIEWS =====
+function getAdminViews() {
+  return `
+  <!-- ADMIN ANALYTICS -->
+  <div class="dash-view" id="view-admin-analytics">
+    <div class="page-header"><div><div class="breadcrumb">Admin → Analytics</div><h1 class="page-title">Analytics Dashboard</h1></div>
+    <span class="badge badge-green">● Live Data</span></div>
+    <div class="overview-grid">
+      <div class="metric-card"><div class="metric-label">Total Users</div><div class="metric-value">50,247</div><div class="metric-change">↑ 12% this month</div></div>
+      <div class="metric-card"><div class="metric-label">Active Bookings</div><div class="metric-value">1,834</div><div class="metric-change">↑ 8% vs yesterday</div></div>
+      <div class="metric-card"><div class="metric-label">Completion Rate</div><div class="metric-value">96.2%</div><div class="metric-change">↑ 2.1% this week</div></div>
+      <div class="metric-card"><div class="metric-label">Satisfaction Score</div><div class="metric-value">4.85 ⭐</div><div class="metric-change">Industry avg: 3.9</div></div>
+      <div class="metric-card"><div class="metric-label">Verified Caregivers</div><div class="metric-value">8,512</div><div class="metric-change">247 pending review</div></div>
+      <div class="metric-card"><div class="metric-label">Monthly Revenue</div><div class="metric-value">₹2.4Cr</div><div class="metric-change">↑ 23% MoM</div></div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">Bookings by Service Type</h3>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          ${[['Companion Care',42,'#2d9579'],['Medical Care',28,'#1a6b5a'],['Post-Surgery',15,'#f5a623'],['Physiotherapy',10,'#e8895a'],['Dementia Care',5,'#4a6b62']].map(([s,p,c])=>`
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px"><span>${s}</span><span style="font-weight:500">${p}%</span></div>
+            <div class="progress"><div class="progress-fill" style="width:${p}%;background:${c}"></div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-family:var(--font-display);font-size:18px;font-weight:400;margin-bottom:16px">System Health</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--primary-pale);border-radius:8px"><span style="font-size:14px">API Uptime</span><span style="font-weight:600;color:var(--success)">99.98%</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--primary-pale);border-radius:8px"><span style="font-size:14px">Avg Response Time</span><span style="font-weight:600;color:var(--success)">142ms</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--primary-pale);border-radius:8px"><span style="font-size:14px">Active Sessions</span><span style="font-weight:600;color:var(--primary)">3,842</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--primary-pale);border-radius:8px"><span style="font-size:14px">Error Rate</span><span style="font-weight:600;color:var(--success)">0.02%</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#fff8e6;border-radius:8px"><span style="font-size:14px">Pending Reviews</span><span style="font-weight:600;color:var(--accent)">247</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERIFY CAREGIVERS -->
+  <div class="dash-view" id="view-admin-verify">
+    <div class="page-header"><div><div class="breadcrumb">Admin → Verify Caregivers</div><h1 class="page-title">Caregiver Verification</h1></div>
+    <span class="badge badge-amber">247 Pending</span></div>
+    <div class="search-bar"><input type="text" placeholder="Search caregivers..." /><select style="padding:10px 16px;border:1.5px solid var(--border);border-radius:50px;font-size:14px;background:var(--lighter);color:var(--text)"><option>All Status</option><option>Pending</option><option>Verified</option><option>Rejected</option></select></div>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Name</th><th>Specialization</th><th>Documents</th><th>Applied</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr><td><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="width:32px;height:32px;font-size:13px;background:var(--primary-pale);color:var(--primary)">SK</div>Sunil Kumar</div></td><td>Physiotherapy</td><td><span class="badge badge-green">All Submitted</span></td><td>Jan 22</td><td><span class="badge badge-amber">Pending</span></td><td style="display:flex;gap:6px;padding:14px 16px"><button class="btn btn-primary btn-sm" onclick="verifyCaregiver(this,'Sunil Kumar')">✓ Verify</button><button class="btn btn-danger btn-sm" onclick="rejectCaregiver(this)">✗ Reject</button></td></tr>
+          <tr><td><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="width:32px;height:32px;font-size:13px;background:var(--primary-pale);color:var(--primary)">RP</div>Rekha Pillai</div></td><td>Elder Care</td><td><span class="badge badge-amber">Missing Police Cert</span></td><td>Jan 21</td><td><span class="badge badge-amber">Pending</span></td><td style="display:flex;gap:6px;padding:14px 16px"><button class="btn btn-primary btn-sm" onclick="verifyCaregiver(this,'Rekha Pillai')">✓ Verify</button><button class="btn btn-danger btn-sm" onclick="rejectCaregiver(this)">✗ Reject</button></td></tr>
+          <tr><td><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="width:32px;height:32px;font-size:13px;background:var(--primary-pale);color:var(--primary)">AM</div>Arjun Mishra</div></td><td>Medical Care</td><td><span class="badge badge-green">All Submitted</span></td><td>Jan 20</td><td><span class="badge badge-green">Verified</span></td><td style="display:flex;gap:6px;padding:14px 16px"><button class="btn btn-outline btn-sm">View Profile</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MANAGE USERS -->
+  <div class="dash-view" id="view-admin-users">
+    <div class="page-header"><div><div class="breadcrumb">Admin → Users</div><h1 class="page-title">User Management</h1></div></div>
+    <div class="search-bar"><input type="text" placeholder="Search users..." /><select style="padding:10px 16px;border:1.5px solid var(--border);border-radius:50px;font-size:14px;background:var(--lighter);color:var(--text)"><option>All Roles</option><option>Users</option><option>Caregivers</option><option>Admins</option></select></div>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>User</th><th>Role</th><th>Joined</th><th>Bookings</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${USERS.map(u=>`<tr>
+            <td><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="width:32px;height:32px;font-size:13px;background:var(--primary-pale);color:var(--primary)">${u.name[0]}</div><div><div style="font-size:14px;font-weight:500">${u.name}</div><div style="font-size:12px;color:var(--text3)">${u.email}</div></div></div></td>
+            <td><span class="badge ${u.role==='admin'?'badge-red':u.role==='caregiver'?'badge-blue':'badge-green'}">${u.role}</span></td>
+            <td>Jan 2025</td>
+            <td>${u.role==='user'?'12':u.role==='caregiver'?'89':'—'}</td>
+            <td><span class="badge badge-green">Active</span></td>
+            <td><button class="btn btn-outline btn-sm">Manage</button></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ALL BOOKINGS -->
+  <div class="dash-view" id="view-admin-bookings">
+    <div class="page-header"><div><div class="breadcrumb">Admin → Bookings</div><h1 class="page-title">All Bookings</h1></div></div>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>ID</th><th>User</th><th>Caregiver</th><th>Service</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          ${BOOKINGS_DATA.map(b=>`<tr>
+            <td style="font-family:monospace;font-size:12px">${b.id}</td>
+            <td>Rajan Sharma</td>
+            <td>${b.caregiver}</td>
+            <td>${b.service}</td>
+            <td>${b.date}</td>
+            <td>₹${b.amount.toLocaleString()}</td>
+            <td><span class="badge ${b.status==='active'?'badge-green':b.status==='completed'?'badge-blue':'badge-amber'}">${b.status}</span></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- COMPLAINTS -->
+  <div class="dash-view" id="view-admin-complaints">
+    <div class="page-header"><div><div class="breadcrumb">Admin → Complaints</div><h1 class="page-title">Complaints & Disputes</h1></div></div>
+    <div class="card" style="text-align:center;padding:48px;color:var(--text3)">
+      <div style="font-size:48px;margin-bottom:12px">🎉</div>
+      <h3 style="font-family:var(--font-display);font-size:24px;font-weight:400;color:var(--text);margin-bottom:8px">No Open Complaints</h3>
+      <p>All complaints have been resolved. Great job team!</p>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS (shared) -->
+  <div class="dash-view" id="view-notifications">
+    <div class="page-header"><div><div class="breadcrumb">Dashboard → Notifications</div><h1 class="page-title">Notifications</h1></div>
+    <button class="btn btn-outline btn-sm" onclick="markAllRead()">Mark all read</button></div>
+    <div class="notif-list" id="notif-list"></div>
+  </div>
+
+  <!-- SETTINGS (shared) -->
+  <div class="dash-view" id="view-settings">
+    <div class="page-header"><div><div class="breadcrumb">Admin → Settings</div><h1 class="page-title">System Settings</h1></div></div>
+    <div class="card" style="max-width:500px">
+      <div class="form-group"><label>Admin Name</label><input type="text" value="${currentUser.name}" /></div>
+      <div class="form-group"><label>Email</label><input type="email" value="${currentUser.email}" /></div>
+      <div class="form-group"><label>Platform Commission (%)</label><input type="number" value="15" /></div>
+      <div class="form-group"><label>Emergency Hotline</label><input type="tel" value="1800-24-CARE" /></div>
+      <button class="btn btn-primary btn-sm" onclick="saveProfile()">Save Settings</button>
+    </div>
+  </div>
+  `;
+}
+
+// ===== RENDER FUNCTIONS =====
+function renderCaregivers() {
+  const grid = document.getElementById('landing-caregivers');
+  if (!grid) return;
+  grid.innerHTML = CAREGIVERS.slice(0,3).map(cg => `
+    <div class="caregiver-card">
+      <div class="cg-header">
+        <div class="cg-avatar">${cg.avatar}</div>
+        <div>
+          <div class="cg-name">${cg.name}</div>
+          <div class="cg-role">${cg.role}</div>
+          <div class="trust-score">Trust Score: ${cg.trust}</div>
+        </div>
+      </div>
+      <div class="cg-body">
+        <div class="cg-tags">${cg.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div>
+        <div class="cg-stats">
+          <div class="cg-stat"><div class="cg-stat-num">⭐ ${cg.rating}</div><div class="cg-stat-label">Rating</div></div>
+          <div class="cg-stat"><div class="cg-stat-num">${cg.reviews}</div><div class="cg-stat-label">Reviews</div></div>
+          <div class="cg-stat"><div class="cg-stat-num">${cg.experience}</div><div class="cg-stat-label">Exp.</div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+          <div style="font-size:14px;color:var(--text2)">₹${cg.price}/hr</div>
+          <span class="badge ${cg.available?'badge-green':'badge-red'}">${cg.available?'● Available':'● Busy'}</span>
+        </div>
+        <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-top:12px" onclick="startJourney()">Book Now</button>
+      </div>
+    </div>
+  `).join('');
+  const findGrid = document.getElementById('find-caregivers-grid');
+  if (findGrid) renderFindCaregivers(findGrid);
+}
+
+function renderFindCaregivers(grid) {
+  grid.innerHTML = CAREGIVERS.map(cg => `
+    <div class="caregiver-card">
+      <div class="cg-header">
+        <div class="cg-avatar">${cg.avatar}</div>
+        <div>
+          <div class="cg-name">${cg.name}</div>
+          <div class="cg-role">${cg.role}</div>
+          <div class="trust-score">Trust Score: ${cg.trust}</div>
+        </div>
+      </div>
+      <div class="cg-body">
+        <div style="font-size:13px;color:var(--text3);margin-bottom:8px">📍 ${cg.location}</div>
+        <div class="cg-tags">${cg.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div>
+        <div class="cg-stats" style="margin-top:12px">
+          <div class="cg-stat"><div class="cg-stat-num">⭐ ${cg.rating}</div><div class="cg-stat-label">Rating</div></div>
+          <div class="cg-stat"><div class="cg-stat-num">${cg.reviews}</div><div class="cg-stat-label">Reviews</div></div>
+          <div class="cg-stat"><div class="cg-stat-num">${cg.completedCases}</div><div class="cg-stat-label">Cases</div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px">
+          <div style="font-size:14px;color:var(--text2)">₹${cg.price}/hr</div>
+          <span class="badge ${cg.available?'badge-green':'badge-red'}">${cg.available?'● Available':'● Busy'}</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center" onclick="showView('booking')">Book Now</button>
+          <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center">View Profile</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTestimonials() {
+  const grid = document.getElementById('testimonials-grid');
+  if (!grid) return;
+  grid.innerHTML = TESTIMONIALS.map(t => `
+    <div class="testimonial">
+      <div class="stars">${'★'.repeat(t.rating)}</div>
+      <p class="testimonial-text">"${t.text}"</p>
+      <div class="testimonial-author">
+        <div class="avatar" style="background:var(--primary-pale);color:var(--primary);width:40px;height:40px;font-size:14px">${t.avatar}</div>
+        <div>
+          <div style="font-weight:600;font-size:14px">${t.name}</div>
+          <div style="font-size:12px;color:var(--text3)">${t.relation} • ${t.city}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderNotifications() {
+  const list = document.getElementById('notif-list');
+  if (!list) return;
+  list.innerHTML = NOTIFICATIONS.map(n => `
+    <div class="notif-item ${n.unread?'unread':''}">
+      <div class="notif-icon">${n.icon}</div>
+      <div class="notif-text" style="flex:1">
+        <h4>${n.title}</h4>
+        <p>${n.text}</p>
+        <div class="notif-time">${n.time}</div>
+      </div>
+      ${n.unread?'<span class="badge badge-green" style="font-size:10px;padding:3px 8px">New</span>':''}
+    </div>
+  `).join('');
+}
+
+// ===== CHATBOT =====
+const botIntros = [ "Hello! I'm Sahaya, your real AI care companion 💚 How can I help you or your loved one today?" ];
+
+function renderChatbotMessages() {
+  const msgs = document.getElementById('chat-messages');
+  if (!msgs) return;
+  chatMessages = [{type:'bot', text: botIntros[0], time: 'Just now'}];
+  msgs.innerHTML = chatMessages.map(m => `<div class="msg ${m.type}">${m.text}<div class="msg-time">${m.time}</div></div>`).join('');
+}
+
+async function sendChat() {
+  const input = document.getElementById('chat-input-field');
+  if (!input || !input.value.trim()) return;
+  const text = input.value.trim();
+  input.value = '';
+  
+  const msgs = document.getElementById('chat-messages');
+  if (!msgs) return;
+  const now = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  chatMessages.push({type:'user', text, time: now});
+  
+  msgs.innerHTML = chatMessages.map(m => `<div class="msg ${m.type}">${m.text}<div class="msg-time">${m.time}</div></div>`).join('');
+  const typing = document.createElement('div');
+  typing.className = 'msg bot';
+  typing.innerHTML = '<div class="typing"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  try {
+    const token = localStorage.getItem('care24_token');
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ message: text })
+    });
+    const data = await res.json();
+    typing.remove();
+    chatMessages.push({type:'bot', text: data.response || "I'm sorry, I couldn't reach the backend.", time: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});
+    msgs.innerHTML = chatMessages.map(m => `<div class="msg ${m.type}">${m.text}<div class="msg-time">${m.time}</div></div>`).join('');
+    msgs.scrollTop = msgs.scrollHeight;
+  } catch(e) {
+    typing.remove();
+    chatMessages.push({type:'bot', text: "Error connecting to AI service.", time: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});
+    msgs.innerHTML = chatMessages.map(m => `<div class="msg ${m.type}">${m.text}<div class="msg-time">${m.time}</div></div>`).join('');
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+}
+
+// ===== INTERACTIONS =====
+function filterCaregivers() {
+  const grid = document.getElementById('find-caregivers-grid');
+  if (grid) renderFindCaregivers(grid);
+  showToast('✓ Showing best matches for your needs');
+}
+
+function selectService(el, name) {
+  document.querySelectorAll('.service-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function confirmBooking() {
+  const date = document.getElementById('book-date');
+  if (!date || !date.value) { showToast('Please select a date', 'warning'); return; }
+  showToast('✅ Booking confirmed! Priya Shetty has been notified.');
+  setTimeout(() => showView('bookings'), 1500);
+}
+
+function acceptBooking(btn, name) {
+  btn.parentElement.innerHTML = `<span class="badge badge-green">✓ Accepted</span>`;
+  showToast(`✅ Booking from ${name} accepted!`);
+}
+
+function rejectBooking(btn) {
+  btn.parentElement.parentElement.style.opacity = '0.4';
+  showToast('Booking declined.', 'warning');
+}
+
+function updateStatus(from, to) {
+  showToast(`✅ Booking marked as ${to}`);
+}
+
+function verifyCaregiver(btn, name) {
+  btn.closest('tr').querySelector('.badge').className = 'badge badge-green';
+  btn.closest('tr').querySelector('.badge').textContent = 'Verified';
+  btn.parentElement.innerHTML = '<span class="badge badge-green">✓ Verified</span>';
+  showToast(`✅ ${name} has been verified and notified.`);
+}
+
+function rejectCaregiver(btn) {
+  btn.closest('tr').querySelector('.badge:last-of-type').className = 'badge badge-red';
+  btn.closest('tr').querySelector('.badge:last-of-type').textContent = 'Rejected';
+  btn.parentElement.innerHTML = '<span class="badge badge-red">✗ Rejected</span>';
+  showToast('Caregiver application rejected.', 'warning');
+}
+
+function saveProfile() { showToast('✅ Profile saved successfully!'); }
+function saveCareNote() { showToast('✅ Care note saved and shared with family.'); }
+function submitRating() { showToast('✅ Thank you! Your review has been submitted.'); }
+function markAllRead() {
+  document.querySelectorAll('.notif-item.unread').forEach(n => n.classList.remove('unread'));
+  document.querySelectorAll('.notif-item .badge-green').forEach(b => { if(b.textContent==='New') b.remove(); });
+  showToast('All notifications marked as read.');
+}
+function toggleAvailability(cb) {
+  const status = document.getElementById('avail-status');
+  if (status) { status.className = 'badge ' + (cb.checked ? 'badge-green' : 'badge-red'); status.textContent = cb.checked ? 'Available' : 'Offline'; }
+  showToast(cb.checked ? '✓ You are now visible to patients' : 'You are now offline');
+}
+function selectMood(el) {
+  document.querySelectorAll('[onclick="selectMood(this)"]').forEach(m => m.style.borderColor = 'var(--border)');
+  el.style.borderColor = 'var(--primary)';
+}
+function handleRating(e) {
+  const star = e.target.closest('[data-v]');
+  if (!star) return;
+  const val = parseInt(star.dataset.v);
+  document.querySelectorAll('.rating-star').forEach((s, i) => s.classList.toggle('filled', i < val));
+}
+
+// ===== TOAST =====
+function showToast(msg, type='success') {
+  const t = document.createElement('div');
+  t.style.cssText = `position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:${type==='warning'?'var(--accent)':'var(--primary)'};color:#fff;padding:12px 24px;border-radius:50px;font-size:14px;z-index:1000;animation:fadeIn 0.3s ease;box-shadow:0 4px 20px rgba(0,0,0,0.2)`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// ===== VOICE =====
+function toggleVoice() {
+  voiceListening = !voiceListening;
+  const btn = document.getElementById('voice-btn');
+  const tooltip = document.getElementById('voice-tooltip');
+  btn.classList.toggle('listening', voiceListening);
+  btn.textContent = voiceListening ? '🔴' : '🎤';
+  tooltip.classList.toggle('hidden', !voiceListening);
+  if (!voiceListening) { showToast('Voice command received: "Show me today\'s medication schedule"'); }
+}
+
+// ===== COUNTERS =====
+function animateCounters() {
+  const counters = document.querySelectorAll('[data-count]');
+  counters.forEach(el => {
+    const target = parseInt(el.dataset.count);
+    const duration = 2000;
+    const step = target / (duration / 16);
+    let current = 0;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current >= 1000 ? Math.round(current).toLocaleString() : Math.round(current);
+      if (current >= target) clearInterval(timer);
+    }, 16);
+  });
+}
+
+// ===== ANIMATIONS =====
+function initAnimations() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+}
+
+// ===== POST-RENDER =====
+setTimeout(() => {
+  renderNotifications();
+  const findGrid = document.getElementById('find-caregivers-grid');
+  if (findGrid && CAREGIVERS) renderFindCaregivers(findGrid);
+  document.getElementById('book-date').min = new Date().toISOString().split('T')[0];
+}, 100);
+</script>
+</body>
+</html>
